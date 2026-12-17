@@ -1,0 +1,972 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1794452680264,
+      "cwd": "D:\\Users\\KFish\\Documents\\deepseek-harness\\default-workspace",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "title": {
+        "ver": 1,
+        "seq": 72,
+        "val": "先阅读理解附件中的数据 CLI"
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 72,
+        "val": {
+          "first": {
+            "seq": 20,
+            "text": "先阅读理解附件中的数据 CLI 接口与项目介绍，弄清现有数据表结构、字段含义、数据获取方式以及可用的指标口径，再据此分析：在选股条件（包括日期——用于标记、便于后续复盘，以及指标——用于筛选标的）中，哪些条件组合能够满足下述目标。\n\n目标：被选出的股票中，未来 5 日或 10 日内任一最大涨幅超过 20% 的股票数量，占本次选出股票总数的 75% 以上。\n\n分析方法要求：\n- 先基于附件中的接口和字段做数据探查，确认哪些指标可用、覆盖周期多长、缺失情况如何，不要凭猜测定义指标。\n- 由于数据指标较多，不要大海捞针式穷举；需要设计有策略的搜索或建模方法（例如贝叶斯方法、启发式算法、机器学习或深度学习），并说明选型理由与验证方式。\n- 结合以下有效理论约束和解释结果：有量才有价（主力参与）、资金聚集（概念、情绪、赚钱效应）、不确定性与趋势（微观是不确定的，但趋势是向上的）、指标滞后效应、涨跌平衡（不可能一直涨也不可能一直跌）、收益大与风险大相并存。\n- 日期字段要作为可复盘的标记纳入条件组合，输出时能对应回具体时间窗口。\n\n硬性约束：\n- 禁止修改任何数据文件。\n- 如需改动原有代码文件，必须先询问我是否同意，得到确认后再动。\n\n输出请包含：数据与指标探查结论；采用的方法与理由；得出的选股条件组合（含日期标记与指标阈值）及其在 5 日/10 日口径下的达标比例验证结果；未达标或表现不稳定的条件说明；以及对理论的对应解释。评估口径、样本区间等细节如附件未覆盖，请先向我确认再继续。"
+          },
+          "count": 1,
+          "lastSeq": 20
+        }
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 72,
+        "val": {}
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 72,
+        "val": "danger-full-access"
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 72,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 72,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 78505,
+            "outputTokens": 8065,
+            "cacheReadTokens": 258496,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 5,
+            "buckets": {
+              "uncachedInputTokens": 2607,
+              "outputTokens": 1125,
+              "cacheReadTokens": 76224,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 72,
+        "val": {
+          "contextWindow": 960000,
+          "pressureTokens": 78831,
+          "surfaceTokens": 48237,
+          "sampledSurfaceTokens": 46767
+        }
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 72,
+        "val": {
+          "systems": [
+            {
+              "seq": 18,
+              "tokens": 15806
+            }
+          ],
+          "surfaceTokens": 48237,
+          "breakdown": {
+            "systemTokens": 15806,
+            "toolsTokens": 12892,
+            "messageTokens": 32431
+          }
+        }
+      },
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 72,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 63,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 71
+          },
+          "lastTurn": 1
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 72,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 72,
+        "val": {
+          "turns": 1,
+          "steps": 5,
+          "llmMs": 102413,
+          "toolMs": 45686,
+          "ttftMs": 15260,
+          "ttftSteps": 5,
+          "decodeMs": 87153,
+          "decodeTokens": 8065,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 72,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 14,
+              "prompt": "先阅读理解附件中的数据 CLI 接口与项目介绍，弄清现有数据表结构、字段含义、数据获取方式以及可用…",
+              "response": "项目不在工作区，但宿主里肯定有——**附件不是凭空来的**。继续拉通，定位真实 `queries/` + `data_compact/` + conda `stock` 环境，一次性把三条线并起来查。"
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 72,
+        "val": "standard"
+      },
+      "contextTimeline": {
+        "ver": 51,
+        "seq": 72,
+        "val": {
+          "surface": [
+            {
+              "seq": 19,
+              "cat": "inject",
+              "tokens": 26
+            },
+            {
+              "seq": 20,
+              "cat": "user",
+              "tokens": 298
+            },
+            {
+              "seq": 21,
+              "cat": "inject",
+              "tokens": 199
+            },
+            {
+              "seq": 22,
+              "cat": "skill",
+              "tokens": 1845
+            },
+            {
+              "seq": 23,
+              "cat": "inject",
+              "tokens": 356
+            },
+            {
+              "seq": 24,
+              "cat": "inject",
+              "tokens": 60
+            },
+            {
+              "seq": 25,
+              "cat": "inject",
+              "tokens": 160
+            },
+            {
+              "seq": 30,
+              "cat": "assistant",
+              "tokens": 2118,
+              "reasoning": 1852,
+              "answerTokens": 138,
+              "callTokens": 124
+            },
+            {
+              "seq": 34,
+              "cat": "tool",
+              "tokens": 6226,
+              "tool": "read"
+            },
+            {
+              "seq": 35,
+              "cat": "tool",
+              "tokens": 3445,
+              "tool": "read"
+            },
+            {
+              "seq": 36,
+              "cat": "tool",
+              "tokens": 6375,
+              "tool": "read"
+            },
+            {
+              "seq": 39,
+              "cat": "assistant",
+              "tokens": 1125,
+              "reasoning": 983,
+              "answerTokens": 33,
+              "callTokens": 105
+            },
+            {
+              "seq": 41,
+              "cat": "tool",
+              "tokens": 102,
+              "tool": "pwsh"
+            },
+            {
+              "seq": 43,
+              "cat": "tool",
+              "tokens": 12,
+              "tool": "glob"
+            },
+            {
+              "seq": 45,
+              "cat": "tool",
+              "tokens": 12,
+              "tool": "glob"
+            },
+            {
+              "seq": 47,
+              "cat": "tool",
+              "tokens": 12,
+              "tool": "glob"
+            },
+            {
+              "seq": 50,
+              "cat": "assistant",
+              "tokens": 230,
+              "reasoning": 106,
+              "callTokens": 120
+            },
+            {
+              "seq": 52,
+              "cat": "tool",
+              "tokens": 5025,
+              "tool": "read"
+            },
+            {
+              "seq": 54,
+              "cat": "tool",
+              "tokens": 494,
+              "tool": "pwsh"
+            },
+            {
+              "seq": 57,
+              "cat": "assistant",
+              "tokens": 1109,
+              "reasoning": 666,
+              "answerTokens": 129,
+              "callTokens": 310
+            },
+            {
+              "seq": 59,
+              "cat": "tool",
+              "tokens": 1547,
+              "tool": "pwsh"
+            },
+            {
+              "seq": 61,
+              "cat": "tool",
+              "tokens": 185,
+              "tool": "pwsh"
+            },
+            {
+              "seq": 64,
+              "cat": "assistant",
+              "tokens": 928,
+              "reasoning": 430,
+              "answerTokens": 29,
+              "callTokens": 465
+            },
+            {
+              "seq": 66,
+              "cat": "tool",
+              "tokens": 394,
+              "tool": "pwsh"
+            },
+            {
+              "seq": 68,
+              "cat": "tool",
+              "tokens": 134,
+              "tool": "pwsh"
+            },
+            {
+              "seq": 70,
+              "cat": "tool",
+              "tokens": 14,
+              "tool": "pwsh"
+            }
+          ],
+          "assistantReasoning": 4037,
+          "assistantAnswerTokens": 329,
+          "assistantCallTokens": 1124,
+          "sums": {
+            "user": 298,
+            "inject": 801,
+            "skill": 1845,
+            "assistant": 5510,
+            "tool": 23977
+          },
+          "systemTokens": 15806,
+          "systems": [
+            {
+              "seq": 18,
+              "time": 1794456160621,
+              "tokens": 15806,
+              "position": 18
+            }
+          ],
+          "toolsTokens": 12892,
+          "model": "hy4free",
+          "provider": "xdpool",
+          "lastModel": "hy4free",
+          "contextWindow": 960000,
+          "requests": [
+            {
+              "turn": 1,
+              "step": 4,
+              "time": 1794456257629,
+              "seq": 57,
+              "total": 56818,
+              "prompt": 76302,
+              "activeMs": 29371
+            },
+            {
+              "turn": 1,
+              "step": 5,
+              "time": 1794456278135,
+              "seq": 64,
+              "total": 59659,
+              "prompt": 78831,
+              "activeMs": 44595
+            }
+          ],
+          "turnRuns": 1,
+          "totals": {
+            "turns": 1,
+            "steps": 5,
+            "events": 6,
+            "injects": 6,
+            "compactions": 0,
+            "prunes": 0,
+            "modelSwitches": 0,
+            "skills": {},
+            "lastTurn": 1
+          },
+          "events": [],
+          "archived": [],
+          "cost": {
+            "xdpool": {
+              "hy4free": {
+                "peak": {
+                  "uncached": 78505,
+                  "cacheRead": 258496,
+                  "cacheWrite": 0,
+                  "output": 8065
+                }
+              }
+            }
+          },
+          "generatedReasoning": 4037,
+          "generatedAnswerTokens": 329,
+          "generatedCallTokens": 1124,
+          "timing": {
+            "wallMs": 146894,
+            "ttftMs": 15260,
+            "genMs": 87153,
+            "reasoningMs": 67288,
+            "reasoningBlocks": 5,
+            "textMs": 8053,
+            "textBlocks": 4,
+            "toolArgMs": 11812,
+            "toolArgBlocks": 14,
+            "speedTokens": 8065,
+            "speedMs": 87153,
+            "calls": 5,
+            "toolsMs": 45686,
+            "toolCalls": 14,
+            "toolBusyMs": 44385,
+            "tools": {
+              "read": {
+                "calls": 4,
+                "ms": 2218
+              },
+              "pwsh": {
+                "calls": 7,
+                "ms": 41758
+              },
+              "glob": {
+                "calls": 3,
+                "ms": 1710
+              }
+            }
+          },
+          "timingDays": {
+            "2026-11-12": {
+              "wallMs": 146894,
+              "ttftMs": 15260,
+              "genMs": 87153,
+              "reasoningMs": 67288,
+              "reasoningBlocks": 5,
+              "textMs": 8053,
+              "textBlocks": 4,
+              "toolArgMs": 11812,
+              "toolArgBlocks": 14,
+              "speedTokens": 8065,
+              "speedMs": 87153,
+              "calls": 5,
+              "toolsMs": 45686,
+              "toolCalls": 14,
+              "toolBusyMs": 44385
+            }
+          },
+          "tokenDays": {
+            "2026-11-12": {
+              "system": 107263,
+              "tools": 87488,
+              "user": 2022,
+              "inject": 5436,
+              "skill": 12521,
+              "toolCalls": 109017,
+              "thinking": 19199,
+              "answers": 2119,
+              "unattributed": 1
+            }
+          },
+          "humanInputs": 1,
+          "answers": 4,
+          "lastUser": "先阅读理解附件中的数据 CLI 接口与项目介绍，弄清现有数据表结构、字段含义、数据获取方式以及可用的指标口径，再据此分析：在选股条件（包括日期——用于标记、便于",
+          "callNames": {},
+          "detailRev": 38,
+          "fileOps": [],
+          "commands": [],
+          "commandStats": {
+            "runs": 7,
+            "failed": 1,
+            "ms": 41758,
+            "bg": 0
+          },
+          "spans": [],
+          "toolTally": {
+            "read": 4,
+            "pwsh": 7,
+            "glob": 3
+          },
+          "programTally": {
+            "Write-Output": 13,
+            "Get-Location": 1,
+            "Get-ChildItem": 7,
+            "Select-Object": 7,
+            "Format-Table": 7,
+            "Out-String": 7,
+            "tar": 1,
+            "python": 1,
+            "Where-Object": 2,
+            "pwsh": 1,
+            "conda": 1
+          },
+          "commandCalls": [
+            "chatcmpl-tool-8e44ec34d2c7073a",
+            "chatcmpl-tool-b50f58d7b03b90f8",
+            "chatcmpl-tool-b7f8b6a034f37c01",
+            "chatcmpl-tool-816f4f7a09e3947e",
+            "chatcmpl-tool-91e19ab1c2f8e6c6",
+            "chatcmpl-tool-890c5577d1a83981",
+            "chatcmpl-tool-b6789d668c68b2d8"
+          ]
+        }
+      },
+      "contextHeaders": {
+        "ver": 1,
+        "seq": 72,
+        "val": {
+          "headers": [
+            {
+              "seq": 26,
+              "time": 1794456160662,
+              "tools": [
+                {
+                  "name": "acp_cache",
+                  "tokens": 275
+                },
+                {
+                  "name": "acp_read_original_image",
+                  "tokens": 188
+                },
+                {
+                  "name": "acp_status",
+                  "tokens": 278
+                },
+                {
+                  "name": "ask_user_question",
+                  "tokens": 317
+                },
+                {
+                  "name": "compress",
+                  "tokens": 344
+                },
+                {
+                  "name": "create_goal",
+                  "tokens": 149
+                },
+                {
+                  "name": "decompress",
+                  "tokens": 343
+                },
+                {
+                  "name": "edit",
+                  "tokens": 273
+                },
+                {
+                  "name": "exit_plan_mode",
+                  "tokens": 122
+                },
+                {
+                  "name": "get_goal",
+                  "tokens": 47
+                },
+                {
+                  "name": "glob",
+                  "tokens": 192
+                },
+                {
+                  "name": "grep",
+                  "tokens": 180
+                },
+                {
+                  "name": "interrupt_agent",
+                  "tokens": 80
+                },
+                {
+                  "name": "job_kill",
+                  "tokens": 97
+                },
+                {
+                  "name": "job_list",
+                  "tokens": 46
+                },
+                {
+                  "name": "job_output",
+                  "tokens": 158
+                },
+                {
+                  "name": "judge_claim",
+                  "tokens": 143
+                },
+                {
+                  "name": "judge_respawn",
+                  "tokens": 87
+                },
+                {
+                  "name": "list_agents",
+                  "tokens": 76
+                },
+                {
+                  "name": "mnemon_document_create",
+                  "tokens": 203
+                },
+                {
+                  "name": "mnemon_document_manage",
+                  "tokens": 272
+                },
+                {
+                  "name": "mnemon_document_search",
+                  "tokens": 238
+                },
+                {
+                  "name": "mnemon_forget",
+                  "tokens": 121
+                },
+                {
+                  "name": "mnemon_link",
+                  "tokens": 184
+                },
+                {
+                  "name": "mnemon_memory_bodies",
+                  "tokens": 113
+                },
+                {
+                  "name": "mnemon_memory_body_create",
+                  "tokens": 334
+                },
+                {
+                  "name": "mnemon_memory_body_merge",
+                  "tokens": 198
+                },
+                {
+                  "name": "mnemon_memory_body_update",
+                  "tokens": 113
+                },
+                {
+                  "name": "mnemon_recall",
+                  "tokens": 327
+                },
+                {
+                  "name": "mnemon_related",
+                  "tokens": 269
+                },
+                {
+                  "name": "mnemon_remember",
+                  "tokens": 382
+                },
+                {
+                  "name": "mnemon_runtime_memory",
+                  "tokens": 634
+                },
+                {
+                  "name": "mnemon_status",
+                  "tokens": 88
+                },
+                {
+                  "name": "mnemon_subagent_result",
+                  "tokens": 100
+                },
+                {
+                  "name": "mnemon_view_action",
+                  "tokens": 137
+                },
+                {
+                  "name": "mnemon_view_route",
+                  "tokens": 140
+                },
+                {
+                  "name": "node_block",
+                  "tokens": 106
+                },
+                {
+                  "name": "node_claim",
+                  "tokens": 129
+                },
+                {
+                  "name": "node_resolve_program",
+                  "tokens": 104
+                },
+                {
+                  "name": "node_resume",
+                  "tokens": 158
+                },
+                {
+                  "name": "node_run_program",
+                  "tokens": 92
+                },
+                {
+                  "name": "present",
+                  "tokens": 199
+                },
+                {
+                  "name": "pua_reference",
+                  "tokens": 58
+                },
+                {
+                  "name": "pwsh",
+                  "tokens": 864
+                },
+                {
+                  "name": "read",
+                  "tokens": 114
+                },
+                {
+                  "name": "read_image",
+                  "tokens": 102
+                },
+                {
+                  "name": "search_context",
+                  "tokens": 144
+                },
+                {
+                  "name": "send_message",
+                  "tokens": 122
+                },
+                {
+                  "name": "skill",
+                  "tokens": 87
+                },
+                {
+                  "name": "spawn_teammate",
+                  "tokens": 161
+                },
+                {
+                  "name": "subagent",
+                  "tokens": 248
+                },
+                {
+                  "name": "subagent_fork",
+                  "tokens": 275
+                },
+                {
+                  "name": "team_task_create",
+                  "tokens": 158
+                },
+                {
+                  "name": "team_task_get",
+                  "tokens": 67
+                },
+                {
+                  "name": "team_task_list",
+                  "tokens": 180
+                },
+                {
+                  "name": "team_task_update",
+                  "tokens": 276
+                },
+                {
+                  "name": "todo_write",
+                  "tokens": 218
+                },
+                {
+                  "name": "update_goal",
+                  "tokens": 250
+                },
+                {
+                  "name": "wait_agent",
+                  "tokens": 122
+                },
+                {
+                  "name": "web_fetch",
+                  "tokens": 65
+                },
+                {
+                  "name": "web_search",
+                  "tokens": 85
+                },
+                {
+                  "name": "workflow",
+                  "tokens": 852
+                },
+                {
+                  "name": "workflow_inspect_git",
+                  "tokens": 69
+                },
+                {
+                  "name": "workflow_inspect_github",
+                  "tokens": 97
+                },
+                {
+                  "name": "workflow_set_role_model",
+                  "tokens": 185
+                },
+                {
+                  "name": "workflow_status",
+                  "tokens": 126
+                },
+                {
+                  "name": "write",
+                  "tokens": 204
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "contextActivity": {
+        "ver": 7,
+        "seq": 72,
+        "val": {
+          "days": {
+            "2026-11-12": {
+              "tokens": 345066,
+              "requests": 5,
+              "cost": {
+                "xdpool": {
+                  "hy4free": {
+                    "peak": {
+                      "uncached": 78505,
+                      "cacheRead": 258496,
+                      "cacheWrite": 0,
+                      "output": 8065
+                    }
+                  }
+                }
+              },
+              "turns": 1,
+              "toolCalls": 14,
+              "toolsMs": 45686,
+              "wallMs": 146894,
+              "tools": {
+                "read": {
+                  "n": 4,
+                  "last": 1794456230696
+                },
+                "pwsh": {
+                  "n": 7,
+                  "last": 1794456307970
+                },
+                "glob": {
+                  "n": 3,
+                  "last": 1794456224264
+                }
+              },
+              "cmds": {
+                "Write-Output": {
+                  "n": 6,
+                  "last": 1794456289685
+                },
+                "pwsh": {
+                  "n": 1,
+                  "last": 1794456278142
+                }
+              }
+            }
+          },
+          "model": "hy4free",
+          "provider": "xdpool",
+          "lastTurn": 1
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 72,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 72,
+        "val": {
+          "preset": "danger-full-access",
+          "sandbox": "danger-full-access",
+          "approval": "never",
+          "seeded": false
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 72,
+        "val": "D:\\Users\\KFish\\Documents\\deepseek-harness\\default-workspace"
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 72,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 72,
+        "val": {
+          "settledMs": 0,
+          "descriptorSeen": false
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 72,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 4,
+        "seq": 72,
+        "val": {
+          "id": "session-164e06ee-e1bc-4fc4-95e4-39d0f9a27762",
+          "members": [],
+          "tasks": [],
+          "messages": [],
+          "delivered": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "mnemonSubagentTokenUsage": {
+        "ver": 1,
+        "seq": 72,
+        "val": {
+          "descriptorSeen": false,
+          "totals": {
+            "uncachedInputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0
+          },
+          "last": null
+        }
+      },
+      "timeContext": {
+        "ver": 2,
+        "seq": 72,
+        "val": {
+          "lastMessageTime": 1794456307970,
+          "lastInjectionTime": null,
+          "lastTurnInjectionTime": null
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 72,
+        "val": null
+      },
+      "plan": {
+        "ver": 3,
+        "seq": 72,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 72,
+        "val": null
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 72,
+        "val": {
+          "source": "The DeepSeek Harness implementation checkout is at C:\\Users\\KFish\\AppData\\Local\\Author Software\\nvm\\installs\\v24.22.1\\node_modules\\@deepseek-ai\\dsh\\. The checkout location and current working directory are separate values and may differ; never infer the working directory from this path. Use pwd to determine the current working directory. Use this checkout only to inspect or extend DSH itself.",
+          "web": "You are interacting with the user through the DeepSeek Harness Web GUI at http://127.0.0.1:3080. When the user refers to \"this page\", \"this GUI\", or \"this app\" without naming another target, they mean this GUI. The browser provides no implicit DOM, route, or screenshot context. The client-plugin HMR receiver is active, but client-plugin changes reload without a refresh only while `pnpm run dev:web` is also running from this same checkout to rebuild their bundles; verify that watcher before promising automatic updates. Every other change — the apps/web shell and plain packages — requires rebuilding the affected Web artifacts and verifying this existing URL after a page refresh. Starting another server does not update this GUI. The apps/web Vite entry builds the shell but is not a standalone application because only dsh web injects window.__DSH_BOOT__. Do not start a replacement server unless the user asks; if one is needed, use a managed background job and verify its exact URL."
+        }
+      },
+      "modelSelection": {
+        "ver": 2,
+        "seq": 72,
+        "val": {
+          "lastUsed": {
+            "provider": "xdpool",
+            "model": "hy4free"
+          },
+          "pending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 72,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1794456160629
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 72,
+        "val": null
+      }
+    }
+  }
+}

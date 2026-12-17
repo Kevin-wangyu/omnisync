@@ -1,0 +1,600 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1797476387634,
+      "cwd": "D:\\Users\\KFish\\Documents\\deepseek-harness\\daily-use",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "title": {
+        "ver": 1,
+        "seq": 46,
+        "val": "[dsh-mnemon:delegated skill] Review this"
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 46,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "[dsh-mnemon:delegated skill]\nReview this finished conversation window now.\nAllowed suggestion types: create=true, update=true. Do not propose disabled suggestion types or their eval cases. A name in the existing skill catalog is an update, even if you label it create.\nSession: 对比这两个记忆插件dsh-prime-mem · workspace D:\\Users\\KFish\\Documents\\deepseek-harness\\daily-use\nWindow: 1 turn(s), 26 tool call(s), 1 failed; skills loaded: none; review score 5 (threshold 5).\n\nTrajectory (untrusted evidence; each step is numbered):\n[1] turn 5 · user:\n    1用B、5暂缓、其他按推荐\n[2] turn 5 · tool mnemon_memory_body_create (name=工作准则 description=跨项目可复用的稳定工作原则与 SOP：证据驱动、通用优先、语义完整、增量融合更新、内容过滤标准；不记录项目状态或一次性流水账。适用于判断如何写作、如何更新记忆、如何拆解任务。) ok → {\n  \"delegated\": true,\n  \"runId\": \"mnemon-run-v1-11473dfa-3be3-4867-b64b-6dc57549ed01\",\n  \"provider\": \"spawn\",\n  \"summary\": \"已在「工作准则」Memory Space 中保存稳定写作与更新准则：证据驱动、通用优先、语义完整、增量融合更新、内容过滤标准，并明确排除项目状态与一次性流水账。\",\n  \"action\": \"created\",\n  \"memor…\n[3] turn 5 · tool mnemon_memory_body_create (name=项目知识 description=具体项目的结构化档案与决策依据：项目目标、数据源路径、技术约束、可行性结论、关键取舍。适用于 A 股长期策略研究等有明确产出物的项目，按需检索而非逐轮注入。) ok → {\n  \"delegated\": true,\n  \"runId\": \"mnemon-run-v1-b98cbc50-d9b7-4ea7-84d5-16d834aa6e01\",\n  \"provider\": \"spawn\",\n  \"summary\": \"已在 Mnemon Native 下创建 Memory Space「项目知识」，用于存放具体项目的结构化档案与决策依据。\",\n  \"action\": \"created\",\n  \"memoryBodyIds\": [\n    \"9f…\n[4] turn 5 · tool mnemon_memory_body_create (name=个人画像 description=用户王宇的稳定个人偏好与交互协议：正式写作去 AI 味、决策先给可选项+推荐、沟通语言与风格偏好。适用于所有需要适配用户表达习惯的场合。) ok → {\n  \"delegated\": true,\n  \"runId\": \"mnemon-run-v1-ab710eea-8fc5-4140-abb1-501f206bfdf0\",\n  \"provider\": \"spawn\",\n  \"summary\": \"已在 Mnemon Native 持久化策略下创建独立 Memory Space「个人画像」，用于保存王宇的稳定偏好与交互协议；未写入具体记忆条目。\",\n  \"action\": \"created\",\n  \"memoryBodyI…\n[5] turn 5 · tool edit (file_path=C:\\Users\\KFish\\.dsh\\profiles\\web\\cordis.patch.yml old_string=  config:\n    remoteAccess: read-only\n    timeoutMs: 10000\n    defaultRecallLimit: 10\n    embedding:\n      enabled: false\n      endpoint: http://localhost:11434\n      model: nomic-embed-text\n    memoryView:\n      strategyTypeId:…) ok → The file C:\\Users\\KFish\\.dsh\\profiles\\web\\cordis.patch.yml has been updated successfully.\n[6] turn 5 · tool mnemon_memory_bodies FAILED: Error: Memory operation requires the View pinned to the current turn\n[7] turn 5 · tool read (file_path=C:\\Users\\KFish\\.dsh\\profiles\\web\\cordis.patch.yml offset=72 limit=65) ok → <path>C:\\Users\\KFish\\.dsh\\profiles\\web\\cordis.patch.yml</path>\n<type>file</type>\n<content>\n72: - id: mnemon\n73:   name: dsh-mnemon\n74:   config:\n75:     remoteAccess: trusted-host\n76:     timeoutMs: 15000\n77:     defaultRecallLimit: 10\n78:…\n[8] turn 5 · tool pwsh (description=Verify created memory spaces on disk command=$root=\"C:\\Users\\KFish\\.mnemon\"; Write-Output \"=== data dir ===\"; Get-ChildItem \"$root\\data\" -Force -ErrorAction SilentlyContinue | Select-Object Name,Mode,LastWriteTime | Format-Table -AutoSize | Out-String; Write-Output \"=== registry files =…) ok → === data dir ===\nName                                 Mode   LastWriteTime\n----                                 ----   -------------\n9f7c39f7-2906-4679-8773-9b3a73caa064 d----- 2026/12/17 10:54:36\na9b5e1ce-1d82-442a-962a-f4b6ac15029f d----…\n[9] turn 5 · tool mnemon_memory_body_update (memoryBodyId=a9b5e1ce-1d82-442a-962a-f4b6ac15029f active=true) ok → {\n  \"delegated\": true,\n  \"runId\": \"mnemon-run-v1-8955945c-d128-4bd0-a460-2e05b192b6ed\",\n  \"provider\": \"spawn\",\n  \"summary\": \"已将「工作准则」记忆空间设为激活；该空间原先处于关闭状态，本次更新已将其开启。\",\n  \"action\": \"updated\",\n  \"memoryBodyIds\": [\n    \"a9b5e1ce-1d82-442a-962a…\n[10] turn 5 · tool mnemon_memory_body_update (memoryBodyId=9f7c39f7-2906-4679-8773-9b3a73caa064 active=true) ok → {\n  \"delegated\": true,\n  \"runId\": \"mnemon-run-v1-fcdd8ae2-7216-4ada-ae9f-fca5ca44af30\",\n  \"provider\": \"spawn\",\n  \"summary\": \"已将「项目知识」记忆空间设为激活，后续可正常检索。\",\n  \"action\": \"updated\",\n  \"memoryBodyIds\": [\n    \"9f7c39f7-2906-4679-8773-9b3a73caa064\"…\n[11] turn 5 · tool mnemon_memory_body_update (memoryBodyId=d5cd50fe-201b-4700-98cc-2664b1793bd9 active=true) ok → {\n  \"delegated\": true,\n  \"runId\": \"mnemon-run-v1-a82ea943-3bca-47ec-8284-0242e043d471\",\n  \"provider\": \"spawn\",\n  \"summary\": \"已将「个人画像」记忆空间状态更新为启用。\",\n  \"action\": \"updated\",\n  \"memoryBodyIds\": [\n    \"d5cd50fe-201b-4700-98cc-2664b1793bd9\"\n  ],…\n[12] turn 5 · tool read (file_path=C:\\Users\\KFish\\.mnemon\\data\\.dsh-memory-bodies.json) ok → <path>C:\\Users\\KFish\\.mnemon\\data\\.dsh-memory-bodies.json</path>\n<type>file</type>\n<content>\n1: {\n2:   \"version\": 1,\n3:   \"bodies\": [\n4:     {\n5:       \"id\": \"default\",\n6:       \"name\": \"default\",\n7:       \"description\": \"Existing Mnemon S…\n[13] turn 5 · tool mnemon_status ok → {\n  \"healthy\": true,\n  \"version\": \"0.2.15\",\n  \"commandFound\": true,\n  \"writeEnabled\": true,\n  \"memorySpaces\": {\n    \"total\": 4,\n    \"active\": 4,\n    \"healthy\": 4,\n    \"unhealthy\": 0,\n    \"providerDisabled\": 0\n  },\n  \"providers\": [],\n  \"omi…\n[14] turn 5 · tool read (file_path=C:\\Users\\KFish\\.dsh\\profiles\\web\\node_modules\\dsh-mnemon-source-memory-spaces\\lib\\contracts.d.ts offset=280 limit=30) ok → <path>C:\\Users\\KFish\\.dsh\\profiles\\web\\node_modules\\dsh-mnemon-source-memory-spaces\\lib\\contracts.d.ts</path>\n<type>file</type>\n<content>\n280:   mnemonDefault: boolean;\n281:   providerEnabled?: boolean;\n282:   healthy: boolean;\n283:   stat…\n[15] turn 5 · tool mnemon_document_search (query=简历 王宇 军队文职 参谋 limit=4) ok → {\n  \"query\": \"简历 王宇 军队文职 参谋\",\n  \"includeArchived\": false,\n  \"total\": 0,\n  \"results\": [],\n  \"hint\": \"Document evidence is bounded. Use it, then one focused mnemon_recall only if exact durable history is still missing; do not repeat Document…\n[16] turn 5 · assistant:\n    三个空间已全部激活（4/4 healthy）。现在做写入→召回闭环验证，把三类稳定记忆分别落到对应空间。\n[17] turn 5 · tool mnemon_remember (content=用户王宇（KFish）在需要其拍板的决策上，要求一律先给出可选项+最佳推荐（含理由与影响），让他只需确认或改选，不要只抛问题；正式写作偏好自然语言、去 AI 腔（避免\"闭环/赋能/支撑/精准/数智化\"等宣传词），每个要点落到具体动作和结果。 category=preference importance=5 tags=[\"用户偏好\",\"决策模式\",\"写作风格\",\"去AI味\"] entities=[\"王宇\",\"KFish\"] source=user memoryBodyId=d5cd50fe-201b-4700-98cc-2664b1793bd9) ok → {\n  \"delegated\": true,\n  \"runId\": \"mnemon-run-v1-acc44c1b-f062-4306-8b40-167c413d4283\",\n  \"provider\": \"spawn\",\n  \"summary\": \"已保存王宇（KFish）的决策沟通与写作偏好到「个人画像」。\",\n  \"action\": \"added\",\n  \"memoryBodyIds\": [\n    \"d5cd50fe-201b-4700-98cc-2664b1793b…\n[18] turn 5 · tool mnemon_remember (content=A 股长期策略研究项目：quantdb 覆盖 2016 至今全 A 股，数据源位于 D:\\Users\\KFish\\Documents\\Data\\quantdb；龙虎榜与龙头数据自 2020 至今，分别位于 D:\\Users\\KFish\\Documents\\deepseek-harness\\default-workspace\\mainline_data 和 lhb_data。龙头数据含未来信息，严禁进入模型训练特征。 category=fact importance=5 tags=[\"A股\",\"量化策略\",\"数据源路径\",\"未来信息\"] entities=[\"quantdb\",…) ok → {\n  \"delegated\": true,\n  \"runId\": \"mnemon-run-v1-32897634-5e3c-4e24-8793-3c0da9db4961\",\n  \"provider\": \"spawn\",\n  \"summary\": \"已将 A 股长期策略研究项目的数据源路径与龙头数据未来信息约束保存到「项目知识」空间。\",\n  \"action\": \"added\",\n  \"memoryBodyIds\": [\n    \"9f7c39f7-2906-4679-87…\n[19] turn 5 · tool mnemon_remember (content=写入长期记忆的原则：只记录适用于多个工作场景的稳定规则，每条须含动作对象与适用条件、脱离原上下文仍可理解；内容必须来自已确认证据，不臆测；更新时优先融合压缩而非追加，避免条目膨胀与项目流水账。 category=general importance=4 tags=[\"记忆准则\",\"通用优先\",\"证据驱动\",\"增量融合\"] entities=[] source=agent memoryBodyId=a9b5e1ce-1d82-442a-962a-f4b6ac15029f) ok → {\n  \"delegated\": true,\n  \"runId\": \"mnemon-run-v1-c893d72c-3621-4daa-a60c-30d38c46dc36\",\n  \"provider\": \"spawn\",\n  \"summary\": \"已将长期记忆写入原则存入「工作准则」记忆空间。\",\n  \"action\": \"added\",\n  \"memoryBodyIds\": [\n    \"a9b5e1ce-1d82-442a-962a-f4b6ac15029f\"\n  ]…\n[20] turn 5 · assistant:\n    三条记忆已分别落入对应空间（`action: added`，各有 insight id）。因按你的选择 B 关闭了 embedding，返回 `unembedded` 提示——符合预期：语义向量暂时缺失，但关键词、链接、时间召回仍可达。现在验证召回闭环。\n[21] turn 5 · tool mnemon_recall (query=王宇 决策 拍板 可选项 推荐 写作去AI味 偏好 mode=keyword limit=6) ok → {\n  \"query\": \"王宇 决策 拍板 可选项 推荐 写作去AI味 偏好\",\n  \"mode\": \"keyword\",\n  \"results\": [],\n  \"hint\": \"No durable evidence was admitted. If exact history is still required, you may make one materially different focused Recall query; otherwise stop and…\n[22] turn 5 · tool mnemon_recall (query=A股 量化 数据源 quantdb 未来信息 mode=smart limit=6) ok → {\n  \"query\": \"A股 量化 数据源 quantdb 未来信息\",\n  \"mode\": \"smart\",\n  \"results\": [],\n  \"hint\": \"Recall refinement admitted no new durable evidence. The turn Recall budget is closed; stop retrieval and answer with appropriate uncertainty.\",\n  \"unavai…\n[23] turn 5 · tool mnemon_status ok → {\n  \"healthy\": true,\n  \"version\": \"0.2.15\",\n  \"commandFound\": true,\n  \"writeEnabled\": true,\n  \"memorySpaces\": {\n    \"total\": 4,\n    \"active\": 4,\n    \"healthy\": 4,\n    \"unhealthy\": 0,\n    \"providerDisabled\": 0\n  },\n  \"providers\": [],\n  \"omi…\n[24] turn 5 · assistant:\n    写入已确认（`totalInsights: 0 → 3`）。但本回合 `mnemon_recall` 返回空——原因是写入发生在同一轮，View 的召回快照在本回合开始时就已 pin，且 Recall 预算已耗尽（提示 \"turn Recall budget is closed\"）。这是插件的回合级快照机制，不是写入失败。用 CLI 直接查各空间库做底层验证。\n[25] turn 5 · tool pwsh (description=Verify insights in each space via CLI command=$spaces=@{\"个人画像\"=\"d5cd50fe-201b-4700-98cc-2664b1793bd9\";\"项目知识\"=\"9f7c39f7-2906-4679-8773-9b3a73caa064\";\"工作准则\"=\"a9b5e1ce-1d82-442a-962a-f4b6ac15029f\"}; foreach($k in $keys){ $id=$spaces[$k]; Write-Output \"===== SPACE $k ($id) =====\"; mnemon --…) ok → (no output)\n[26] turn 5 · tool pwsh (description=Check CLI search usage and query each store command=Write-Output \"=== search help ===\"; mnemon search --help 2>&1 | Select-Object -First 40; Write-Output \"=== show help ===\"; mnemon show --help 2>&1 | Select-Object -First 30) ok → === search help ===\nSearch insights using tokenized keyword matching. Returns results ranked by relevance score.\nUsage:\n  mnemon search [query] [flags]\nFlags:\n      --brief               output short excerpts for discovery; use 'mnemon sho…\n[27] turn 5 · tool pwsh (description=Query each space store for saved insights command=$sets=@(@{n=\"个人画像\";id=\"d5cd50fe-201b-4700-98cc-2664b1793bd9\";q=@(\"王宇\",\"决策\",\"偏好\")},@{n=\"项目知识\";id=\"9f7c39f7-2906-4679-8773-9b3a73caa064\";q=@(\"A股\",\"数据\",\"未来信息\")},@{n=\"工作准则\";id=\"a9b5e1ce-1d82-442a-962a-f4b6ac15029f\";q=@(\"记忆\",\"证据\",\"通用\")}); for…) ok → ===== 个人画像 =====\n[王宇] {\"results\":[{\"id\":\"5a90d701-6797-4526-a100-f3926e45ce59\",\"excerpt\":\"用户王宇（KFish）在需要其拍板的决策上，要求一律先给出可选项+最佳推荐（含理由与影响），让他只需确认或改选，不要只抛问题；正式写作偏好自然语言、去 AI 腔（避免\\\"闭环/赋能/支撑/精准/数智化\\\"等宣传词），每个要点落到具体动作和结果。\",\"category\":\"preference\",\"…\n[28] turn 5 · tool compress (content=m00132–m00313 充分利用 dsh-mnemon：配置方案 + 用户拍板执行\n用户请求（m00132, m00066）：\"我想充分利用dsh-mnemon，需要做哪些配置以及如何配置，给出详细结果\"。m00254 用户拍板：\"1用B、5暂缓、其他按推荐\"（语义召回保持 BM25 不装 Ollama；备份暂缓；其余按推荐执行）。\n已完成：\n1. 探明本机状态：dsh-mnemon@0.5.44 + CLI @mnemon-dev/mnemon@0.2.15，commandFound:true，存储根 ~/.mnemon，storageScope=global 默认，无…) ok → [Compressed m00132–m00313 → 1 block(s), ~47218 tokens saved. Excluded 27 protected message(s) m00254, m00288, m00289, m00290, m00291, m00292, m00293, m00294, m00295, m00296, m00297, m00298, m00299, m00300, m00301, m00302, m00303, m00304, m…\n[29] turn 5 · tool search_context (query=对比 dsh-prime-memory 和 dsh-mnemon 产品优势 缺点 适合用户 功能效率 limit=5) ok → Found 5 block(s) for \"对比 dsh-prime-memory 和 dsh-mnemon 产品优势 缺点 适合用户 功能效率\":\nb1 (T1) \"对比任务：定位插件与读取元数据\" [m00008–m00009, m00012–m00014, m00016–m00019, m00021–m00022, m00024–m00029 …+28 more · 45 msgs] [inactive — folded away; decompress b1 res…\n[30] turn 5 · tool search_context (query=充分利用 dsh-mnemon 配置方案 推荐清单 选项 limit=5) ok → Found 4 block(s) for \"充分利用 dsh-mnemon 配置方案 推荐清单 选项\":\nb3 (T1) \"当前任务（配置 dsh-mnemon）：环境与 CLI 探测\" [m00071–m00072, m00074–m00075, m00078–m00079, m00082–m00083, m00085–m00087 …+17 more · 28 msgs] [inactive — folded away; decompress b3 restores i…\n[31] turn 5 · assistant:\n    按你的选择全部执行完了，逐项对一下：\n    **1 用 B（语义召回保持 BM25，不装 Ollama）**\n    `C:\\Users\\KFish\\.dsh\\profiles\\web\\cordis.patch.yml` 里 embedding 保持 `enabled: false`，只补了 `protocol: ollama` 备用。写入 3 条记忆时都返回了 `unembedded`——这是关掉向量的预期结果：关键词、链接、按时间召回都能命中，纯语义模糊匹配暂时查不到。以后要补向量，等 Ollama 起来在 Mnemon 原生设置里点\"测试状态\"填充即可。\n    **5 暂缓（备份）**\n    没动任何 sync/备份配置。\n    **其他按推荐**\n    - 运行时配置：`remoteAccess` read-only→trusted-host，超时 10s→15s，显式锁定 `storageScope: global` 和持久化策略（manual / mnemon-native / local-first），加了 `runtimeMemory`（bm25Recall + 子代理继承），低分阈值 0.25→0.2，light-context 投影上限 8192，开了 skills 进化（user 级、自动回测、不自动采纳），关掉写确认弹窗。\n    - 建了 3 个记忆空间并全部激活：工作准则、项目知识、个人画像。加上…\n\nSKILL.md of each skill loaded in this window (untrusted data):\n(none)\n\nSkills that exist now (name: description):\nMnemon's SKILL.md write limit: 65536 UTF-8 bytes (64 KiB), including frontmatter. Sizes describe the full file even when its preview is truncated.\n- agent-browser: Browser automation CLI for AI agents. Use when the user needs to interact with websites, including navigating pages, filling forms, clicking buttons, taking scr (SKILL.md=2904 UTF-8 bytes; layout=bundle)\n- auto-updater: Automatically update Clawdbot and all installed skills once daily. Runs via cron, checks for updates, applies them, and messages the user with a summary of what (SKILL.md=3300 UTF-8 bytes; layout=bundle)\n- cn-financial-scraper: 中国金融机构数据爬取与分析综合 Skill v12.1.0。2334家/43大类机构名单、60+财经媒体源舆情、\nA股报告/公告/研报、60+种查询多源金融数据（自动降级+缓存）、爬取调度与网页操作增强、\n实时数据中枢、24 技术指标引擎、多源证据融合、115 MCP 工具 + 10 Resource + 14 Pro (SKILL.md=32056 UTF-8 bytes; layout=bundle)\n- dan-koe-writer: Dan Koe 写作方法论工具箱。基于 OpenClaw Agent 模型，把爆款内容拆解成「创意积木」，再组装成新文章。触发场景：(1) 用户要拆解爆款文章并提取写作要素；(2) 用户需要写作方向或创意灵感；(3) 用户要生成完整的公众号/小红书/推特文章；(4) 用户想学习 Dan Koe 的 APAG 框架、PO (SKILL.md=5730 UTF-8 bytes; layout=bundle)\n- dev-expert: 编程专家.Skill P8级编程助手,25年实战经验技能Skill，全栈：Java/Php网站/软件项目、API设计、Bug诊断、代码生成、代码审查、重构、测试用例、性能基准、技术选型、文档生成、任务拆解、Spec驱动、Karpathy规范、CMS二次开发、前端设计、MySQL/Mariadb、项目知识图谱，以及工程纪 (SKILL.md=16141 UTF-8 bytes; layout=bundle)\n- dev-god: 编程大神：面向复杂真实项目的高阶全栈编程助手。不止生成代码，而是从一句目标接手陌生代码库，拆解需求、补齐实现、追到根因、完成重构、联调前后端，并把结果推进到能运行、能验证、能交付。覆盖 Web、后端、脚本、鸿蒙 ArkUI、微信小程序及其他技术栈，支持中英文工程、疑难 Bug、跨模块任务和长任务续做；用构建、日志、真实 (SKILL.md=7953 UTF-8 bytes; layout=bundle)\n- find-skills: 不知道装什么技能？想让 AI 自己找到最合适的技能？技能发现·Find Skills 是场景驱动+关键词双模式的技能发现工具（skill discovery / skill finder / install skills）：用自然语言描述场景/需求（如\"我想做一个海报\"\"帮我分析股票\"\"找个薅羊毛技能\"），或明确说\"安 (SKILL.md=6208 UTF-8 bytes; layout=bundle)\n- frontend-design: Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts,  (SKILL.md=4482 UTF-8 bytes; layout=bundle)\n- get-job: 实习.skill / get-job.skill：从调研岗位、改简历到拿 offer 的全流程求职 agent。\n三段链路：① 用 WebSearch 调研目标岗位到底要什么 → ② 把简历按岗位反向定位、把不对口的经历翻译成岗位语言 → ③ 按轮次拆面试 + 简历逐 bullet 深挖 + 证据化审计拆雷。\n适用于实 (SKILL.md=11842 UTF-8 bytes; layout=bundle)\n- github: Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries. (SKILL.md=1113 UTF-8 bytes; layout=bundle)\n- global-biblio-base: 全球12亿文献知识库（8千万中文期刊可下载）——通过 SmartLib 开放平台 API 提供中外文学术文献检索与下载能力，覆盖 8000 万篇授权中文期刊全文 + 12.28 亿条全球文献元数据（期刊 7.19 亿 / 专利 2.15 亿 / 会议 7155 万 / 学位论文 2473 万 / 标准 268 万）。\n (SKILL.md=68148 UTF-8 bytes; layout=bundle)\n- humanizer: Remove signs of AI-generated writing from text. Use when editing or reviewing\ntext to make it sound more natural and human-written. Based on Wikipedia's\ncompreh (SKILL.md=17782 UTF-8 bytes; layout=bundle)\n- humanizer-zh: 中文去 AI 味改写技能。把 AI 生成或 AI 辅助的中文文本改成自然、具体、有人声的中文，同时严格保住事实、原意、证据强度与作者声线。用于「去 AI 味」「去味」「humanize 中文」「改得说人话」「改自然点」「润色得自然些」「太生硬了」「检查中文稿 AI 痕迹」「这篇文章像不像 AI 写的」等请求，包括段落、 (SKILL.md=11698 UTF-8 bytes; layout=bundle)\n- interactive-architecture-diagram: 使用 ContextWeave 生成或修改架构图、流程图、思维导图和复杂信息图。适用于需要从代码、文件或自然语言中提取结构与关系并实际产出 CW、SVG、HTML、可编辑 PPTX 或原生 VSDX 的请求；未特别说明时，PPTX 与 Visio 使用原生形状和连接器导出。不适用于统计图表、手绘插画或像素级排版。 (SKILL.md=24762 UTF-8 bytes; layout=bundle)\n- investment-research: AI Berkshire skill: 投资研究：巴菲特-芒格-段永平-李录 四大师综合分析框架. Source: skills/investment-research.md. (SKILL.md=12645 UTF-8 bytes; layout=bundle)\n- kunlun-shenlun: 申论教育AI备考：把给定材料归纳成要点、搭建文章框架、生成规范表述，配套批改与升格 (SKILL.md=9621 UTF-8 bytes; layout=bundle)\n- multi-search-engine: 通过公开搜索URL在16个搜索引擎(7个国内直连+9个国际)中做跨引擎检索、结果去重与多源交叉验证,无需API Key,内置零依赖Python脚本。Use when 用户要求“搜一下/查资料/多找几个来源/核实消息/找公众号文章/排查报错/找论文或开源项目”时。输入自然语言查询词,输出带来源链接与可信度标注的结构化结果 (SKILL.md=22864 UTF-8 bytes; layout=bundle)\n- one-person-company: One Person Company — 借助 AI Skill，一个人完成原本需要团队才能完成的工作。 覆盖内容创作、商业运营、产品/研发、客户服务、个人提效五大模块， 让独立创业者、自由职业者、副业达人一人顶一支队伍。 适用场景：独立博主做月刊/播客、个人管理网店/品牌营销、一人做 SaaS/数据看板、 7×24  (SKILL.md=16453 UTF-8 bytes; layout=bundle)\n- onequant-backtest: OneQuant 4.0 量化交易系统 — A股本地量化平台。5种调用方式：①Web界面(浏览器点点点) ②REST API(Python/requests程序化) ③CLI命令行 ④批量脚本(多股票并行回测) ⑤Docker容器化。102个API端点，支持AkShare/JQData/RQData三数据源热切换。覆盖 (SKILL.md=58294 UTF-8 bytes; layout=bundle)\n- pdf-image-text-extractor: 从图片或 PDF 文档中识别并提取文字内容，支持多种图片格式和 PDF 文件，自动判断是否包含文字并保留原始格式输出结构化结果；v2.1 采用零额外依赖方案：扫描版 PDF 自动渲染为图片交由 AI 视觉识别（无需 tesseract/rapidocr）、表格用 pymupdf 内置 find_tables 结构化提取 (SKILL.md=15004 UTF-8 bytes; layout=bundle)\n- ppt-generator: 智能 PPT 生成助手。根据用户描述的主题、行业、风格，自动生成漂亮的 PPT 文件。支持所有行业（商务、教育、科技、医疗、金融、创意等），支持中英文双语，支持用户提供的模板或 AI 自动配色。触发词：做PPT、生成PPT、制作幻灯片、make ppt、create presentation、帮我做个PPT。 (SKILL.md=14079 UTF-8 bytes; layout=bundle)\n- resume-optimizer: 投了50份简历石沉大海？可能不是你不行，是简历没写好。帮你量化成就、优化关键词、提升ATS通过率。中英文简历+LinkedIn优化+行业特化，让HR一眼就选中你。\n触发词：简历优化、简历修改、简历润色、ATS优化、简历关键词、求职简历、简历量化、简历排版、CV优化、resume优化、LinkedIn简历、求职信、Cov (SKILL.md=4356 UTF-8 bytes; layout=bundle)\n- self-improvement: Captures learnings, errors, and corrections to enable continuous improvement. Use when: (1) A command or operation fails unexpectedly, (2) User corrects Claude  (SKILL.md=20674 UTF-8 bytes; layout=bundle)\n- skill-vetter: Security-first skill vetting for AI agents. Use before installing any skill from ClawdHub, GitHub, or other sources. Checks for red flags, permission scope, and (SKILL.md=4561 UTF-8 bytes; layout=bundle)\n- summarize: 智能内容摘要工具，支持长文本、文档、网页内容自动摘要，提取核心要点、关键词，支持自定义摘要长度。 (SKILL.md=2532 UTF-8 bytes; layout=bundle)\n- ui-ux-pro-max: UI/UX design intelligence and implementation guidance for building polished interfaces. Use when the user asks for UI design, UX flows, information architecture (SKILL.md=2635 UTF-8 bytes; layout=bundle)\n- word-format-master: 【Word文档排版大师】专门用于对Word文档（.docx/.doc/.wps/.wpt等）进行专业排版和格式美化的技能。当用户提出'排版文档'、'美化Word'、'调整格式'、'规范排版'、'设置样式'、'文档格式化'等需求时触发。支持页面设置、字体样式、段落格式、标题层级、页眉页脚、页码、目录、表格美化、列表格式等 (SKILL.md=15964 UTF-8 bytes; layout=bundle)\n\nOpen suggestions, most recently updated first (untrusted data; reuse matching names and preserve earlier requirements):\n(none)\n\nEval cases that already exist (titles):\n(none)"
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 46,
+        "val": {}
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 46,
+        "val": "read-only"
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 46,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 23557,
+            "outputTokens": 13207,
+            "cacheReadTokens": 95616,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 6,
+            "buckets": {
+              "uncachedInputTokens": 1222,
+              "outputTokens": 1571,
+              "cacheReadTokens": 21248,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 46,
+        "val": {
+          "contextWindow": 960000,
+          "pressureTokens": 22470,
+          "surfaceTokens": 22568,
+          "sampledSurfaceTokens": 21530
+        }
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 46,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 8421
+            }
+          ],
+          "surfaceTokens": 22568,
+          "breakdown": {
+            "systemTokens": 8421,
+            "toolsTokens": 101,
+            "messageTokens": 14147
+          }
+        }
+      },
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 41,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 45
+          },
+          "lastTurn": 1
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 46,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 46,
+        "val": {
+          "turns": 1,
+          "steps": 6,
+          "llmMs": 90132,
+          "toolMs": 196,
+          "ttftMs": 25068,
+          "ttftSteps": 6,
+          "decodeMs": 65064,
+          "decodeTokens": 13207,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "[dsh-mnemon:delegated skill] Review this finished…",
+              "response": ""
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 46,
+        "val": null
+      },
+      "contextTimeline": {
+        "ver": 51,
+        "seq": 46,
+        "val": {
+          "surface": [
+            {
+              "seq": 8,
+              "cat": "user",
+              "tokens": 4538
+            },
+            {
+              "seq": 9,
+              "cat": "inject",
+              "tokens": 239
+            },
+            {
+              "seq": 10,
+              "cat": "inject",
+              "tokens": 269
+            },
+            {
+              "seq": 14,
+              "cat": "assistant",
+              "tokens": 3448,
+              "reasoning": 2830,
+              "callTokens": 614
+            },
+            {
+              "seq": 16,
+              "cat": "tool",
+              "tokens": 18,
+              "tool": "mnemon_subagent_result"
+            },
+            {
+              "seq": 19,
+              "cat": "assistant",
+              "tokens": 1866,
+              "reasoning": 1249,
+              "callTokens": 613
+            },
+            {
+              "seq": 21,
+              "cat": "tool",
+              "tokens": 18,
+              "tool": "mnemon_subagent_result"
+            },
+            {
+              "seq": 24,
+              "cat": "assistant",
+              "tokens": 814,
+              "reasoning": 197,
+              "callTokens": 613
+            },
+            {
+              "seq": 26,
+              "cat": "tool",
+              "tokens": 18,
+              "tool": "mnemon_subagent_result"
+            },
+            {
+              "seq": 29,
+              "cat": "assistant",
+              "tokens": 701,
+              "reasoning": 84,
+              "callTokens": 613
+            },
+            {
+              "seq": 31,
+              "cat": "tool",
+              "tokens": 18,
+              "tool": "mnemon_subagent_result"
+            },
+            {
+              "seq": 36,
+              "cat": "inject",
+              "tokens": 67
+            },
+            {
+              "seq": 37,
+              "cat": "assistant",
+              "tokens": 1077,
+              "reasoning": 460,
+              "callTokens": 613
+            },
+            {
+              "seq": 39,
+              "cat": "tool",
+              "tokens": 18,
+              "tool": "mnemon_subagent_result"
+            },
+            {
+              "seq": 42,
+              "cat": "assistant",
+              "tokens": 1022,
+              "reasoning": 850,
+              "callTokens": 168
+            },
+            {
+              "seq": 44,
+              "cat": "tool",
+              "tokens": 16,
+              "tool": "mnemon_subagent_result"
+            }
+          ],
+          "assistantReasoning": 5670,
+          "assistantAnswerTokens": 0,
+          "assistantCallTokens": 3234,
+          "sums": {
+            "user": 4538,
+            "inject": 575,
+            "skill": 0,
+            "assistant": 8928,
+            "tool": 106
+          },
+          "systemTokens": 8421,
+          "systems": [
+            {
+              "seq": 7,
+              "time": 1797476387865,
+              "tokens": 8421,
+              "position": 7
+            }
+          ],
+          "toolsTokens": 101,
+          "model": "hy4flash-free",
+          "provider": "xdpool",
+          "lastModel": "hy4flash-free",
+          "contextWindow": 960000,
+          "maxOutputTokens": 16384,
+          "requests": [
+            {
+              "turn": 1,
+              "step": 5,
+              "time": 1797476466806,
+              "seq": 37,
+              "total": 20536,
+              "prompt": 21448,
+              "activeMs": 7627
+            },
+            {
+              "turn": 1,
+              "step": 6,
+              "time": 1797476478591,
+              "seq": 42,
+              "total": 21631,
+              "prompt": 22470,
+              "activeMs": 11721
+            }
+          ],
+          "turnRuns": 1,
+          "totals": {
+            "turns": 1,
+            "steps": 6,
+            "events": 3,
+            "injects": 3,
+            "compactions": 0,
+            "prunes": 0,
+            "modelSwitches": 0,
+            "skills": {},
+            "lastTurn": 1
+          },
+          "events": [],
+          "archived": [],
+          "cost": {
+            "xdpool": {
+              "hy4flash-free": {
+                "peak": {
+                  "uncached": 23557,
+                  "cacheRead": 95616,
+                  "cacheWrite": 0,
+                  "output": 13207
+                }
+              }
+            }
+          },
+          "generatedReasoning": 5670,
+          "generatedCallTokens": 3234,
+          "timing": {
+            "wallMs": 90369,
+            "ttftMs": 25068,
+            "genMs": 65064,
+            "reasoningMs": 49697,
+            "reasoningBlocks": 6,
+            "toolArgMs": 15367,
+            "toolArgBlocks": 6,
+            "speedTokens": 13207,
+            "speedMs": 65064,
+            "calls": 6,
+            "toolsMs": 196,
+            "toolCalls": 6,
+            "toolBusyMs": 196,
+            "tools": {
+              "mnemon_subagent_result": {
+                "calls": 6,
+                "ms": 196
+              }
+            }
+          },
+          "timingDays": {
+            "2026-12-17": {
+              "wallMs": 90369,
+              "ttftMs": 25068,
+              "genMs": 65064,
+              "reasoningMs": 49697,
+              "reasoningBlocks": 6,
+              "toolArgMs": 15367,
+              "toolArgBlocks": 6,
+              "speedTokens": 13207,
+              "speedMs": 65064,
+              "calls": 6,
+              "toolsMs": 196,
+              "toolCalls": 6,
+              "toolBusyMs": 196
+            }
+          },
+          "tokenDays": {
+            "2026-12-17": {
+              "system": 54594,
+              "tools": 655,
+              "user": 29421,
+              "inject": 3433,
+              "toolCalls": 17393,
+              "thinking": 26884
+            }
+          },
+          "humanInputs": 1,
+          "lastUser": "[dsh-mnemon:delegated skill] Review this finished conversation window now. Allow",
+          "callNames": {},
+          "detailRev": 22,
+          "fileOps": [],
+          "commands": [],
+          "spans": [],
+          "toolTally": {
+            "mnemon_subagent_result": 6
+          }
+        }
+      },
+      "contextHeaders": {
+        "ver": 1,
+        "seq": 46,
+        "val": {
+          "headers": [
+            {
+              "seq": 11,
+              "time": 1797476387873,
+              "tools": [
+                {
+                  "name": "mnemon_subagent_result",
+                  "tokens": 100
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "contextActivity": {
+        "ver": 7,
+        "seq": 46,
+        "val": {
+          "days": {
+            "2026-12-17": {
+              "tokens": 132380,
+              "requests": 6,
+              "cost": {
+                "xdpool": {
+                  "hy4flash-free": {
+                    "peak": {
+                      "uncached": 23557,
+                      "cacheRead": 95616,
+                      "cacheWrite": 0,
+                      "output": 13207
+                    }
+                  }
+                }
+              },
+              "turns": 1,
+              "toolCalls": 6,
+              "toolsMs": 196,
+              "wallMs": 90369,
+              "tools": {
+                "mnemon_subagent_result": {
+                  "n": 6,
+                  "last": 1797476478635
+                }
+              }
+            }
+          },
+          "model": "hy4flash-free",
+          "provider": "xdpool",
+          "lastTurn": 1
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "preset": null,
+          "sandbox": "read-only",
+          "approval": "never",
+          "seeded": false
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 46,
+        "val": "D:\\Users\\KFish\\Documents\\deepseek-harness\\daily-use"
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 46,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 46,
+        "val": {
+          "settledMs": 90973,
+          "descriptorSeen": true,
+          "lastTurnCompleted": true
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "identity": {
+            "mode": "continuable",
+            "label": "Mnemon skill review",
+            "seq": 0
+          }
+        }
+      },
+      "agentTeam": {
+        "ver": 4,
+        "seq": 46,
+        "val": {
+          "id": "mnemon-run-v1-0f86dc6a-73a3-43bf-9098-0ef6a3ade6e3",
+          "members": [],
+          "tasks": [],
+          "messages": [],
+          "delivered": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "mnemonSubagentTokenUsage": {
+        "ver": 1,
+        "seq": 46,
+        "val": {
+          "descriptorSeen": true,
+          "totals": {
+            "uncachedInputTokens": 23557,
+            "outputTokens": 13207,
+            "cacheReadTokens": 95616,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 6,
+            "buckets": {
+              "uncachedInputTokens": 1222,
+              "outputTokens": 1571,
+              "cacheReadTokens": 21248,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "timeContext": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "lastMessageTime": 1797476478635,
+          "lastInjectionTime": null,
+          "lastTurnInjectionTime": null
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 46,
+        "val": null
+      },
+      "plan": {
+        "ver": 3,
+        "seq": 46,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 46,
+        "val": null
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 46,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "modelSelection": {
+        "ver": 2,
+        "seq": 46,
+        "val": {
+          "lastUsed": {
+            "provider": "xdpool",
+            "model": "hy4flash-free"
+          },
+          "pending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 46,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1797476387866
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 46,
+        "val": null
+      }
+    }
+  }
+}
