@@ -1,0 +1,556 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1797495950452,
+      "cwd": "D:\\Users\\KFish\\Documents\\deepseek-harness\\default-workspace",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "title": {
+        "ver": 1,
+        "seq": 28,
+        "val": "[dsh-mnemon:delegated skill] Review this"
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 28,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "[dsh-mnemon:delegated skill]\nReview this finished conversation window now.\nAllowed suggestion types: create=true, update=true. Do not propose disabled suggestion types or their eval cases. A name in the existing skill catalog is an update, even if you label it create.\nSession: 你是这条一键搭建流程的盯流 · workspace D:\\Users\\KFish\\Documents\\deepseek-harness\\default-workspace\nWindow: 5 turn(s), 17 tool call(s), 0 failed; skills loaded: diagnose-windows-sandbox-acl; review score 12 (threshold 5).\n\nTrajectory (untrusted evidence; each step is numbered):\n[1] turn 1 · user:\n    你是这条一键搭建流程的盯流程 AI，会话刚建立。第一件事不是等待、也不是回复一句「我会盯着」就结束：立刻用 curl 主动读本机 GET /api/relay/agent/setup-state 和 GET /api/relay/agent/setup-deploy，先判断用户现在走到第几步、自动化跑到哪一步、有没有 error/notice/卡住，再用一两句中文如实回报「看到你在第几步、当前状态」，让用户知道你已经接手并看清进度。\n    之后按 dsh-mobile-kb 技能里的 aliyun-cn-1g-frp-guide.md 执行，全程盯着流程：不要等用户出问题才来看，主动按下面的判据发现卡住/失败并接手。\n    状态判据：setup-state 的 step 是页面步数（0 起，1=开对话、4=填凭证、6=地域/付款、7=自动配置、8=完成）；setup-deploy 的 status 是 idle/running/awaiting-payment/error/done，steps 是六步进度，error/notice 是失败原因，corrupt 为真是状态文件坏了。读到 running 就盯进度；读到 error/卡住/notice 点名的故障就按 guide 修。\n    重要：判断「本次是否跑完」必须把 step 和 status 对着看，不能只看 status=done。只有页面…\n[2] turn 2 · user:\n    一键搭建流程有更新（卡住或异常都看一眼）：进度更新：用户已走到第 3 步「注册或登录」。这不是故障，无需处理；到自动配置步再按教程盯部署。\n    从 GET /api/relay/agent/setup-deploy 读失败步骤，按 aliyun-cn-1g-frp-guide.md 处理：能修就修好后用空 body 的 POST /api/relay/agent/setup-deploy 继续，只能你手工补完时用 action=complete。卡住时在对话里用一两句话说明卡在哪、你准备怎么修，用户会回到 DSH 工作区看。详情里的 IP / 订单号只用于修复，不要复述进对话或反馈。\n[3] turn 2 · tool pwsh (description=读取 relay status 获取本机端口与状态 command=curl.exe -s --max-time 10 http://127.0.0.1:3080/api/relay/status; Write-Output \"`n---EXIT:$LASTEXITCODE---\") ok → {\"enabled\":true,\"instanceId\":\"86e11206fe0eeb74a74d53355f3d39c2\",\"pairingCode\":\"390140\",\"lastPairingAt\":0,\"relayUrl\":\"\",\"relayUrls\":[],\"relayRoute\":null,\"name\":\"LAPTOP-1UQ87DEP\",\"pairingPolicy\":\"code\",\"lanPortFixed\":false,\"lanPortLockReason…\n[4] turn 2 · tool pwsh (description=读取 setup-state 判断用户当前步数 command=curl.exe -s --max-time 10 http://127.0.0.1:3080/api/relay/agent/setup-state; Write-Output \"`n---EXIT:$LASTEXITCODE---\") ok → {\"ok\":true,\"state\":{\"step\":3,\"scope\":\"cn\",\"billing\":\"five-years\",\"region\":\"cn-chengdu\",\"workspace\":\"\",\"model\":\"\",\"bandwidth\":100,\"term\":\"5y\",\"sessionId\":\"session-18148d04-0f21-4bdd-ac5c-ac4095fd7aa7\",\"done\":false,\"updatedAt\":1797495750850,…\n[5] turn 2 · tool pwsh (description=读取 setup-deploy 判断部署进度与错误 command=curl.exe -s --max-time 10 http://127.0.0.1:3080/api/relay/agent/setup-deploy; Write-Output \"`n---EXIT:$LASTEXITCODE---\") ok → {\"ok\":true,\"state\":{\"status\":\"idle\",\"step\":0,\"steps\":[{\"id\":\"precheck\",\"label\":\"检查参数与库存\",\"status\":\"pending\"},{\"id\":\"image\",\"label\":\"准备系统镜像\",\"status\":\"pending\"},{\"id\":\"instance\",\"label\":\"创建云服务器\",\"status\":\"pending\"},{\"id\":\"network\",\"label\":\"…\n[6] turn 2 · tool read (file_path=C:\\Users\\KFish\\.dsh\\profiles\\web\\node_modules\\dsh-mobile-plugin\\config\\agent-presets\\standard\\skills\\dsh-mobile-kb\\references\\aliyun-cn-1g-frp-guide.md) ok → <path>C:\\Users\\KFish\\.dsh\\profiles\\web\\node_modules\\dsh-mobile-plugin\\config\\agent-presets\\standard\\skills\\dsh-mobile-kb\\references\\aliyun-cn-1g-frp-guide.md</path>\n<type>file</type>\n<content>\n1: # 阿里云国内站 1G 小机 + frp：盯流程 AI 的执行教程\n2:\n3: 这份教…\n[7] turn 2 · assistant:\n    已接手。看到你现在在第 3–4 步的手动阶段（注册/实名与关联），部署脚本当前是空闲（idle）、六步都还没开始，也没有任何错误或卡住。\n    前几步的身份和实名的事你在页面上照常操作，我不碰部署口；等页面进到自动配置（第 7 步），我再按教程盯部署、发现失败就接手修。\n[8] turn 3 · user:\n    一键搭建流程有更新（卡住或异常都看一眼）：进度更新：用户已走到第 4 步「实名与关联」。这不是故障，无需处理；到自动配置步再按教程盯部署。\n    从 GET /api/relay/agent/setup-deploy 读失败步骤，按 aliyun-cn-1g-frp-guide.md 处理：能修就修好后用空 body 的 POST /api/relay/agent/setup-deploy 继续，只能你手工补完时用 action=complete。卡住时在对话里用一两句话说明卡在哪、你准备怎么修，用户会回到 DSH 工作区看。详情里的 IP / 订单号只用于修复，不要复述进对话或反馈。\n[9] turn 3 · tool pwsh (description=确认 setup-state 当前步数与通知 command=curl.exe -s --max-time 10 http://127.0.0.1:3080/api/relay/agent/setup-state; Write-Output \"`n---EXIT:$LASTEXITCODE---\") ok → {\"ok\":true,\"state\":{\"step\":3,\"scope\":\"cn\",\"billing\":\"five-years\",\"region\":\"cn-chengdu\",\"workspace\":\"\",\"model\":\"\",\"bandwidth\":100,\"term\":\"5y\",\"sessionId\":\"session-18148d04-0f21-4bdd-ac5c-ac4095fd7aa7\",\"done\":false,\"updatedAt\":1797495750850,…\n[10] turn 3 · tool pwsh (description=确认 setup-deploy 是否有错误或卡住 command=curl.exe -s --max-time 10 http://127.0.0.1:3080/api/relay/agent/setup-deploy; Write-Output \"`n---EXIT:$LASTEXITCODE---\") ok → {\"ok\":true,\"state\":{\"status\":\"idle\",\"step\":0,\"steps\":[{\"id\":\"precheck\",\"label\":\"检查参数与库存\",\"status\":\"pending\"},{\"id\":\"image\",\"label\":\"准备系统镜像\",\"status\":\"pending\"},{\"id\":\"instance\",\"label\":\"创建云服务器\",\"status\":\"pending\"},{\"id\":\"network\",\"label\":\"…\n[11] turn 3 · tool pwsh (description=读取 setup-prepare 查看 CLI 与镜像预取状态 command=curl.exe -s --max-time 10 http://127.0.0.1:3080/api/relay/agent/setup-prepare; Write-Output \"`n---EXIT:$LASTEXITCODE---\") ok → {\"ok\":true,\"state\":{\"cli\":{\"status\":\"failed\",\"detail\":\"EPERM, Permission denied: 'C:\\\\Users\\\\KFish\\\\.dsh\\\\tools\\\\aliyun\\\\aliyun.exe.18672.tmp'\",\"updatedAt\":1797495796813},\"image\":{\"status\":\"ready\",\"detail\":\"\",\"updatedAt\":1797495759556},\"up…\n[12] turn 3 · skill loaded: diagnose-windows-sandbox-acl (by the model)\n[13] turn 3 · tool pwsh (description=检查 aliyun 工具目录与残留文件 command=$d=\"$env:USERPROFILE\\.dsh\\tools\\aliyun\"; Write-Output \"DIR=$d\"; if(Test-Path $d){ Get-ChildItem -Force $d | Select-Object Name,Length,Attributes,LastWriteTime | Format-Table -AutoSize | Out-String } else { Write-Output \"DIR_MISSING\" }; Write-Output \"---aliyun…) ok → DIR=C:\\Users\\KFish\\.dsh\\tools\\aliyun\nName                    Length Attributes LastWriteTime\n----                    ------ ---------- -------------\naliyun.exe.18672.tmp 109086208    Archive 2026/12/17 0:24:10\n---aliyun in PATH---\nNOT_IN_P…\n[14] turn 3 · assistant:\n    这个 `notice` 点名了一个真实故障：本机预取阿里云 CLI 时因 EPERM 失败（`aliyun.exe.18672.tmp`），`setup-prepare` 里 `cli.status=failed`，而镜像已经 `ready`。按教程，装 CLI 这种事我自己动手修，不麻烦用户，也不碰部署口。先确认那个残留的 `.tmp` 是不是一份完整的 aliyun.exe。\n[15] turn 3 · tool pwsh (description=检查残留 tmp 文件头判断是否为 aliyun 可执行文件 command=$p=\"$env:USERPROFILE\\.dsh\\tools\\aliyun\\aliyun.exe.18672.tmp\"; $f=Get-Item -LiteralPath $p -Force; Write-Output (\"SIZE=\" + $f.Length); try { $b=Get-Content -LiteralPath $p -Encoding Byte -TotalCount 4 -ErrorAction Stop; Write-Output (\"HEAD=\" + ([Sys…) ok → SIZE=109086208\nHEAD=4D-5A-90-00\nATTR=Archive\n[16] turn 3 · assistant:\n    文件头是 `MZ`（`4D-5A`），这是一份完整的 aliyun.exe，只是下载后重命名那一步被 EPERM 卡住了。当前会话是全权限，我直接把它落成正名并验证。\n[17] turn 3 · tool pwsh (description=将残留 tmp 落为正名 aliyun.exe command=$dir=\"$env:USERPROFILE\\.dsh\\tools\\aliyun\"; $tmp=\"$dir\\aliyun.exe.18672.tmp\"; $exe=\"$dir\\aliyun.exe\"; if(Test-Path -LiteralPath $exe){ Write-Output \"EXE_ALREADY_EXISTS\"; $f=Get-Item -LiteralPath $exe; Write-Output (\"SIZE=\"+$f.Length) } else { Copy-Item -Li…) ok → COPIED\nSIZE=109086208\n3.6.7\n---EXIT:0---\n[18] turn 3 · assistant:\n    CLI 已经落成正名并能跑出版本 `3.6.7`。预取状态还停在 `failed`，我重试一次 setup-prepare 让它复检转正；这属于后台准备，走 POST 同一个口（不是部署口）。\n[19] turn 3 · tool pwsh (description=POST setup-prepare 重试预取让 CLI 状态复检 command=curl.exe -s --max-time 30 -X POST http://127.0.0.1:3080/api/relay/agent/setup-prepare; Write-Output \"`n---EXIT:$LASTEXITCODE---\") ok → {\"ok\":false,\"error\":{\"code\":\"content-type-not-json\",\"message\":\"写操作需要 application/json\"}}\n---EXIT:0---\n[20] turn 3 · tool pwsh (description=带 JSON content-type 重试 setup-prepare command=curl.exe -s --max-time 30 -X POST -H \"Content-Type: application/json\" -d \"{}\" http://127.0.0.1:3080/api/relay/agent/setup-prepare; Write-Output \"`n---EXIT:$LASTEXITCODE---\") ok → {\"ok\":true,\"state\":{\"cli\":{\"status\":\"failed\",\"detail\":\"EPERM, Permission denied: 'C:\\\\Users\\\\KFish\\\\.dsh\\\\tools\\\\aliyun\\\\aliyun.exe.18672.tmp'\",\"updatedAt\":1797495796813},\"image\":{\"status\":\"ready\",\"detail\":\"\",\"updatedAt\":1797495759556},\"up…\n[21] turn 3 · tool pwsh (description=再次读取 setup-prepare 确认状态是否异步更新 command=curl.exe -s --max-time 10 http://127.0.0.1:3080/api/relay/agent/setup-prepare; Write-Output \"`n---EXIT:$LASTEXITCODE---\") ok → {\"ok\":true,\"state\":{\"cli\":{\"status\":\"ready\",\"detail\":\"\",\"updatedAt\":1797495866233},\"image\":{\"status\":\"ready\",\"detail\":\"\",\"updatedAt\":1797495867382},\"updatedAt\":1797495867382}}\n---EXIT:0---\n[22] turn 3 · tool grep (pattern=tools[\\\\/]aliyun|aliyun\\.exe|aliyunPath|ALIYUN_CLI path=C:\\Users\\KFish\\.dsh\\profiles\\web\\node_modules\\dsh-mobile-plugin include=*.js) ok → Found 4 matches\nC:\\Users\\KFish\\.dsh\\profiles\\web\\node_modules\\dsh-mobile-plugin\\lib\\agent\\aliyun-bin.js\nLine 19:   return path.join(paths.dshHome(), 'tools', 'aliyun', process.platform === 'win32' ? 'aliyun.exe' : 'aliyun');\nC:\\Users\\KFish…\n[23] turn 3 · assistant:\n    CLI 预取故障已修好：那份被 EPERM 卡住的临时文件其实是完整的 aliyun.exe（版本 3.6.7），我把它落成正名并重试了预取，现在 `setup-prepare` 显示 CLI 和镜像都 `ready` 了。这个属于后台准备，没动部署口。\n    你现在仍在第 3–4 步的手动阶段，脚本回到正轨、没有错误。继续在页面操作，到自动配置（第 7 步）我再按教程盯部署；这次 CLI 修复我会记进流程结束时的反馈。\n[24] turn 4 · user:\n    一键搭建流程有更新（卡住或异常都看一眼）：本机环境预取：阿里云 CLI 自动下载失败（EPERM, Permission denied: 'C:\\Users\\KFish\\.dsh\\tools\\aliyun\\aliyun.exe.18672.tmp'）。这是后台准备工作，不要为此调用部署口；可以先按教程手动安装，或让用户在页面上重试。\n    从 GET /api/relay/agent/setup-deploy 读失败步骤，按 aliyun-cn-1g-frp-guide.md 处理：能修就修好后用空 body 的 POST /api/relay/agent/setup-deploy 继续，只能你手工补完时用 action=complete。卡住时在对话里用一两句话说明卡在哪、你准备怎么修，用户会回到 DSH 工作区看。详情里的 IP / 订单号只用于修复，不要复述进对话或反馈。\n[25] turn 4 · tool pwsh (description=复核 CLI 预取状态确认已修复 command=Write-Output \"=== prepare ===\"; curl.exe -s --max-time 10 http://127.0.0.1:3080/api/relay/agent/setup-prepare; Write-Output \"`n=== state ===\"; curl.exe -s --max-time 10 http://127.0.0.1:3080/api/relay/agent/setup-state; Write-Output \"`n=== deploy ===\"; curl.exe …) ok → === prepare ===\n{\"ok\":true,\"state\":{\"cli\":{\"status\":\"ready\",\"detail\":\"\",\"updatedAt\":1797495866233},\"image\":{\"status\":\"ready\",\"detail\":\"\",\"updatedAt\":1797495867382},\"updatedAt\":1797495867382}}\n=== state ===\n{\"ok\":true,\"state\":{\"step\":4,\"sco…\n[26] turn 4 · assistant:\n    复核过了：CLI 和镜像现在都是 `ready`，之前那条 CLI 下载失败已经修复，没有新故障。你现在走到第 5 步「子账号与 AccessKey」，仍是手动阶段、部署脚本空闲，我继续陪着走，不碰部署口；到自动配置（第 7 步）再盯部署。\n[27] turn 5 · user:\n    一键搭建流程有更新（卡住或异常都看一眼）：进度更新：用户已走到第 5 步「子账号与 AccessKey」。这不是故障，无需处理；到自动配置步再按教程盯部署。\n    从 GET /api/relay/agent/setup-deploy 读失败步骤，按 aliyun-cn-1g-frp-guide.md 处理：能修就修好后用空 body 的 POST /api/relay/agent/setup-deploy 继续，只能你手工补完时用 action=complete。卡住时在对话里用一两句话说明卡在哪、你准备怎么修，用户会回到 DSH 工作区看。详情里的 IP / 订单号只用于修复，不要复述进对话或反馈。\n[28] turn 5 · tool pwsh (description=读取 setup-state 确认当前步数与通知 command=curl.exe -s --max-time 10 http://127.0.0.1:3080/api/relay/agent/setup-state; Write-Output \"`n---EXIT:$LASTEXITCODE---\") ok → {\"ok\":true,\"state\":{\"step\":4,\"scope\":\"cn\",\"billing\":\"five-years\",\"region\":\"cn-chengdu\",\"workspace\":\"\",\"model\":\"\",\"bandwidth\":100,\"term\":\"5y\",\"sessionId\":\"session-18148d04-0f21-4bdd-ac5c-ac4095fd7aa7\",\"done\":false,\"updatedAt\":1797495807317,…\n[29] turn 5 · assistant:\n    收到，第 5 步「子账号与 AccessKey」是正常进度，不是故障。仍是手动阶段、部署脚本空闲，我继续陪着走，到自动配置（第 7 步）再按教程盯部署。\n\nSKILL.md of each skill loaded in this window (untrusted data):\n(none)\n\nSkills that exist now (name: description):\nMnemon's SKILL.md write limit: 65536 UTF-8 bytes (64 KiB), including frontmatter. Sizes describe the full file even when its preview is truncated.\n- agent-browser: Browser automation CLI for AI agents. Use when the user needs to interact with websites, including navigating pages, filling forms, clicking buttons, taking scr (SKILL.md=2904 UTF-8 bytes; layout=bundle)\n- auto-updater: Automatically update Clawdbot and all installed skills once daily. Runs via cron, checks for updates, applies them, and messages the user with a summary of what (SKILL.md=3300 UTF-8 bytes; layout=bundle)\n- cn-financial-scraper: 中国金融机构数据爬取与分析综合 Skill v12.1.0。2334家/43大类机构名单、60+财经媒体源舆情、\nA股报告/公告/研报、60+种查询多源金融数据（自动降级+缓存）、爬取调度与网页操作增强、\n实时数据中枢、24 技术指标引擎、多源证据融合、115 MCP 工具 + 10 Resource + 14 Pro (SKILL.md=32056 UTF-8 bytes; layout=bundle)\n- dan-koe-writer: Dan Koe 写作方法论工具箱。基于 OpenClaw Agent 模型，把爆款内容拆解成「创意积木」，再组装成新文章。触发场景：(1) 用户要拆解爆款文章并提取写作要素；(2) 用户需要写作方向或创意灵感；(3) 用户要生成完整的公众号/小红书/推特文章；(4) 用户想学习 Dan Koe 的 APAG 框架、PO (SKILL.md=5730 UTF-8 bytes; layout=bundle)\n- dev-expert: 编程专家.Skill P8级编程助手,25年实战经验技能Skill，全栈：Java/Php网站/软件项目、API设计、Bug诊断、代码生成、代码审查、重构、测试用例、性能基准、技术选型、文档生成、任务拆解、Spec驱动、Karpathy规范、CMS二次开发、前端设计、MySQL/Mariadb、项目知识图谱，以及工程纪 (SKILL.md=16141 UTF-8 bytes; layout=bundle)\n- dev-god: 编程大神：面向复杂真实项目的高阶全栈编程助手。不止生成代码，而是从一句目标接手陌生代码库，拆解需求、补齐实现、追到根因、完成重构、联调前后端，并把结果推进到能运行、能验证、能交付。覆盖 Web、后端、脚本、鸿蒙 ArkUI、微信小程序及其他技术栈，支持中英文工程、疑难 Bug、跨模块任务和长任务续做；用构建、日志、真实 (SKILL.md=7953 UTF-8 bytes; layout=bundle)\n- find-skills: 不知道装什么技能？想让 AI 自己找到最合适的技能？技能发现·Find Skills 是场景驱动+关键词双模式的技能发现工具（skill discovery / skill finder / install skills）：用自然语言描述场景/需求（如\"我想做一个海报\"\"帮我分析股票\"\"找个薅羊毛技能\"），或明确说\"安 (SKILL.md=6208 UTF-8 bytes; layout=bundle)\n- frontend-design: Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts,  (SKILL.md=4482 UTF-8 bytes; layout=bundle)\n- get-job: 实习.skill / get-job.skill：从调研岗位、改简历到拿 offer 的全流程求职 agent。\n三段链路：① 用 WebSearch 调研目标岗位到底要什么 → ② 把简历按岗位反向定位、把不对口的经历翻译成岗位语言 → ③ 按轮次拆面试 + 简历逐 bullet 深挖 + 证据化审计拆雷。\n适用于实 (SKILL.md=11842 UTF-8 bytes; layout=bundle)\n- github: Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries. (SKILL.md=1113 UTF-8 bytes; layout=bundle)\n- global-biblio-base: 全球12亿文献知识库（8千万中文期刊可下载）——通过 SmartLib 开放平台 API 提供中外文学术文献检索与下载能力，覆盖 8000 万篇授权中文期刊全文 + 12.28 亿条全球文献元数据（期刊 7.19 亿 / 专利 2.15 亿 / 会议 7155 万 / 学位论文 2473 万 / 标准 268 万）。\n (SKILL.md=68148 UTF-8 bytes; layout=bundle)\n- humanizer: Remove signs of AI-generated writing from text. Use when editing or reviewing\ntext to make it sound more natural and human-written. Based on Wikipedia's\ncompreh (SKILL.md=17782 UTF-8 bytes; layout=bundle)\n- humanizer-zh: 中文去 AI 味改写技能。把 AI 生成或 AI 辅助的中文文本改成自然、具体、有人声的中文，同时严格保住事实、原意、证据强度与作者声线。用于「去 AI 味」「去味」「humanize 中文」「改得说人话」「改自然点」「润色得自然些」「太生硬了」「检查中文稿 AI 痕迹」「这篇文章像不像 AI 写的」等请求，包括段落、 (SKILL.md=11698 UTF-8 bytes; layout=bundle)\n- interactive-architecture-diagram: 使用 ContextWeave 生成或修改架构图、流程图、思维导图和复杂信息图。适用于需要从代码、文件或自然语言中提取结构与关系并实际产出 CW、SVG、HTML、可编辑 PPTX 或原生 VSDX 的请求；未特别说明时，PPTX 与 Visio 使用原生形状和连接器导出。不适用于统计图表、手绘插画或像素级排版。 (SKILL.md=24762 UTF-8 bytes; layout=bundle)\n- investment-research: AI Berkshire skill: 投资研究：巴菲特-芒格-段永平-李录 四大师综合分析框架. Source: skills/investment-research.md. (SKILL.md=12645 UTF-8 bytes; layout=bundle)\n- kunlun-shenlun: 申论教育AI备考：把给定材料归纳成要点、搭建文章框架、生成规范表述，配套批改与升格 (SKILL.md=9621 UTF-8 bytes; layout=bundle)\n- multi-search-engine: 通过公开搜索URL在16个搜索引擎(7个国内直连+9个国际)中做跨引擎检索、结果去重与多源交叉验证,无需API Key,内置零依赖Python脚本。Use when 用户要求“搜一下/查资料/多找几个来源/核实消息/找公众号文章/排查报错/找论文或开源项目”时。输入自然语言查询词,输出带来源链接与可信度标注的结构化结果 (SKILL.md=22864 UTF-8 bytes; layout=bundle)\n- one-person-company: One Person Company — 借助 AI Skill，一个人完成原本需要团队才能完成的工作。 覆盖内容创作、商业运营、产品/研发、客户服务、个人提效五大模块， 让独立创业者、自由职业者、副业达人一人顶一支队伍。 适用场景：独立博主做月刊/播客、个人管理网店/品牌营销、一人做 SaaS/数据看板、 7×24  (SKILL.md=16453 UTF-8 bytes; layout=bundle)\n- onequant-backtest: OneQuant 4.0 量化交易系统 — A股本地量化平台。5种调用方式：①Web界面(浏览器点点点) ②REST API(Python/requests程序化) ③CLI命令行 ④批量脚本(多股票并行回测) ⑤Docker容器化。102个API端点，支持AkShare/JQData/RQData三数据源热切换。覆盖 (SKILL.md=58294 UTF-8 bytes; layout=bundle)\n- pdf-image-text-extractor: 从图片或 PDF 文档中识别并提取文字内容，支持多种图片格式和 PDF 文件，自动判断是否包含文字并保留原始格式输出结构化结果；v2.1 采用零额外依赖方案：扫描版 PDF 自动渲染为图片交由 AI 视觉识别（无需 tesseract/rapidocr）、表格用 pymupdf 内置 find_tables 结构化提取 (SKILL.md=15004 UTF-8 bytes; layout=bundle)\n- ppt-generator: 智能 PPT 生成助手。根据用户描述的主题、行业、风格，自动生成漂亮的 PPT 文件。支持所有行业（商务、教育、科技、医疗、金融、创意等），支持中英文双语，支持用户提供的模板或 AI 自动配色。触发词：做PPT、生成PPT、制作幻灯片、make ppt、create presentation、帮我做个PPT。 (SKILL.md=14079 UTF-8 bytes; layout=bundle)\n- resume-optimizer: 投了50份简历石沉大海？可能不是你不行，是简历没写好。帮你量化成就、优化关键词、提升ATS通过率。中英文简历+LinkedIn优化+行业特化，让HR一眼就选中你。\n触发词：简历优化、简历修改、简历润色、ATS优化、简历关键词、求职简历、简历量化、简历排版、CV优化、resume优化、LinkedIn简历、求职信、Cov (SKILL.md=4356 UTF-8 bytes; layout=bundle)\n- self-improvement: Captures learnings, errors, and corrections to enable continuous improvement. Use when: (1) A command or operation fails unexpectedly, (2) User corrects Claude  (SKILL.md=20674 UTF-8 bytes; layout=bundle)\n- skill-vetter: Security-first skill vetting for AI agents. Use before installing any skill from ClawdHub, GitHub, or other sources. Checks for red flags, permission scope, and (SKILL.md=4561 UTF-8 bytes; layout=bundle)\n- summarize: 智能内容摘要工具，支持长文本、文档、网页内容自动摘要，提取核心要点、关键词，支持自定义摘要长度。 (SKILL.md=2532 UTF-8 bytes; layout=bundle)\n- ui-ux-pro-max: UI/UX design intelligence and implementation guidance for building polished interfaces. Use when the user asks for UI design, UX flows, information architecture (SKILL.md=2635 UTF-8 bytes; layout=bundle)\n- word-format-master: 【Word文档排版大师】专门用于对Word文档（.docx/.doc/.wps/.wpt等）进行专业排版和格式美化的技能。当用户提出'排版文档'、'美化Word'、'调整格式'、'规范排版'、'设置样式'、'文档格式化'等需求时触发。支持页面设置、字体样式、段落格式、标题层级、页眉页脚、页码、目录、表格美化、列表格式等 (SKILL.md=15964 UTF-8 bytes; layout=bundle)\n\nOpen suggestions, most recently updated first (untrusted data; reuse matching names and preserve earlier requirements):\n{\"skillName\":\"alist-webdav-autostart\",\"action\":\"create\",\"status\":\"pending\",\"confidence\":0.78,\"summary\":\"Windows alist autostart via PATH and WebDAV verify\",\"updatedAt\":\"2026-12-17T03:47:38.629Z\"}\n{\"skillName\":\"dsh-mnemon-setup\",\"action\":\"create\",\"status\":\"pending\",\"confidence\":0.72,\"summary\":\"dsh-mnemon 配置与写入召回验证闭环流程\",\"rationale\":\"无技能加载；多处工具失败后改用 CLI 兜底，形成可复用流程，现有技能无覆盖。\",\"updatedAt\":\"2026-12-17T03:01:19.092Z\"}\n\nEval cases that already exist (titles):\n(none)"
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 28,
+        "val": {}
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 28,
+        "val": "read-only"
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 28,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 28,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 19111,
+            "outputTokens": 16099,
+            "cacheReadTokens": 32768,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 3,
+            "buckets": {
+              "uncachedInputTokens": 1945,
+              "outputTokens": 1742,
+              "cacheReadTokens": 16384,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 28,
+        "val": {
+          "contextWindow": 960000,
+          "pressureTokens": 18329,
+          "surfaceTokens": 25851,
+          "sampledSurfaceTokens": 24779
+        }
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 28,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 8421
+            }
+          ],
+          "surfaceTokens": 25851,
+          "breakdown": {
+            "systemTokens": 8421,
+            "toolsTokens": 101,
+            "messageTokens": 17430
+          }
+        }
+      },
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 28,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 23,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 27
+          },
+          "lastTurn": 1
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 28,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "sessionStats": {
+        "ver": 1,
+        "seq": 28,
+        "val": {
+          "turns": 1,
+          "steps": 3,
+          "llmMs": 75864,
+          "toolMs": 134,
+          "ttftMs": 4966,
+          "ttftSteps": 3,
+          "decodeMs": 70898,
+          "decodeTokens": 16099,
+          "lastTurn": 1,
+          "openStep": null,
+          "pendingCalls": {}
+        }
+      },
+      "turnOutline": {
+        "ver": 2,
+        "seq": 28,
+        "val": {
+          "turns": [
+            {
+              "turn": 1,
+              "seq": 4,
+              "prompt": "[dsh-mnemon:delegated skill] Review this finished…",
+              "response": ""
+            }
+          ],
+          "draft": ""
+        }
+      },
+      "agentPreset": {
+        "ver": 1,
+        "seq": 28,
+        "val": null
+      },
+      "contextTimeline": {
+        "ver": 51,
+        "seq": 28,
+        "val": {
+          "surface": [
+            {
+              "seq": 8,
+              "cat": "user",
+              "tokens": 4333
+            },
+            {
+              "seq": 9,
+              "cat": "inject",
+              "tokens": 241
+            },
+            {
+              "seq": 10,
+              "cat": "inject",
+              "tokens": 273
+            },
+            {
+              "seq": 14,
+              "cat": "assistant",
+              "tokens": 3670,
+              "reasoning": 3655,
+              "callTokens": 11
+            },
+            {
+              "seq": 16,
+              "cat": "tool",
+              "tokens": 17,
+              "tool": "mnemon_subagent_result"
+            },
+            {
+              "seq": 19,
+              "cat": "assistant",
+              "tokens": 7806,
+              "reasoning": 6734,
+              "callTokens": 1068
+            },
+            {
+              "seq": 21,
+              "cat": "tool",
+              "tokens": 18,
+              "tool": "mnemon_subagent_result"
+            },
+            {
+              "seq": 24,
+              "cat": "assistant",
+              "tokens": 1056,
+              "reasoning": 77,
+              "callTokens": 975
+            },
+            {
+              "seq": 26,
+              "cat": "tool",
+              "tokens": 16,
+              "tool": "mnemon_subagent_result"
+            }
+          ],
+          "assistantReasoning": 10466,
+          "assistantAnswerTokens": 0,
+          "assistantCallTokens": 2054,
+          "sums": {
+            "user": 4333,
+            "inject": 514,
+            "skill": 0,
+            "assistant": 12532,
+            "tool": 51
+          },
+          "systemTokens": 8421,
+          "systems": [
+            {
+              "seq": 7,
+              "time": 1797495950787,
+              "tokens": 8421,
+              "position": 7
+            }
+          ],
+          "toolsTokens": 101,
+          "model": "hy4flash-free",
+          "provider": "xdpool",
+          "lastModel": "hy4flash-free",
+          "contextWindow": 960000,
+          "maxOutputTokens": 16384,
+          "requests": [
+            {
+              "turn": 1,
+              "step": 2,
+              "time": 1797496021677,
+              "seq": 19,
+              "total": 17056,
+              "prompt": 16808,
+              "activeMs": 39235
+            },
+            {
+              "turn": 1,
+              "step": 3,
+              "time": 1797496026972,
+              "seq": 24,
+              "total": 24880,
+              "prompt": 18329,
+              "activeMs": 5149
+            }
+          ],
+          "turnRuns": 1,
+          "totals": {
+            "turns": 1,
+            "steps": 3,
+            "events": 2,
+            "injects": 2,
+            "compactions": 0,
+            "prunes": 0,
+            "modelSwitches": 0,
+            "skills": {},
+            "lastTurn": 1
+          },
+          "events": [],
+          "archived": [],
+          "cost": {
+            "xdpool": {
+              "hy4flash-free": {
+                "peak": {
+                  "uncached": 19111,
+                  "cacheRead": 32768,
+                  "cacheWrite": 0,
+                  "output": 16099
+                }
+              }
+            }
+          },
+          "generatedReasoning": 10466,
+          "generatedCallTokens": 2054,
+          "timing": {
+            "wallMs": 76024,
+            "ttftMs": 4966,
+            "genMs": 70898,
+            "reasoningMs": 61389,
+            "reasoningBlocks": 3,
+            "toolArgMs": 9509,
+            "toolArgBlocks": 3,
+            "speedTokens": 16099,
+            "speedMs": 70898,
+            "calls": 3,
+            "toolsMs": 134,
+            "toolCalls": 3,
+            "toolBusyMs": 134,
+            "tools": {
+              "mnemon_subagent_result": {
+                "calls": 3,
+                "ms": 134
+              }
+            }
+          },
+          "timingDays": {
+            "2026-12-17": {
+              "wallMs": 76024,
+              "ttftMs": 4966,
+              "genMs": 70898,
+              "reasoningMs": 61389,
+              "reasoningBlocks": 3,
+              "toolArgMs": 9509,
+              "toolArgBlocks": 3,
+              "speedTokens": 16099,
+              "speedMs": 70898,
+              "calls": 3,
+              "toolsMs": 134,
+              "toolCalls": 3,
+              "toolBusyMs": 134
+            }
+          },
+          "tokenDays": {
+            "2026-12-17": {
+              "system": 25049,
+              "tools": 300,
+              "user": 12888,
+              "inject": 1530,
+              "toolCalls": 6482,
+              "thinking": 21729
+            }
+          },
+          "humanInputs": 1,
+          "lastUser": "[dsh-mnemon:delegated skill] Review this finished conversation window now. Allow",
+          "callNames": {},
+          "detailRev": 12,
+          "fileOps": [],
+          "commands": [],
+          "spans": [],
+          "toolTally": {
+            "mnemon_subagent_result": 3
+          }
+        }
+      },
+      "contextHeaders": {
+        "ver": 1,
+        "seq": 28,
+        "val": {
+          "headers": [
+            {
+              "seq": 11,
+              "time": 1797495950794,
+              "tools": [
+                {
+                  "name": "mnemon_subagent_result",
+                  "tokens": 100
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "contextActivity": {
+        "ver": 7,
+        "seq": 28,
+        "val": {
+          "days": {
+            "2026-12-17": {
+              "tokens": 67978,
+              "requests": 3,
+              "cost": {
+                "xdpool": {
+                  "hy4flash-free": {
+                    "peak": {
+                      "uncached": 19111,
+                      "cacheRead": 32768,
+                      "cacheWrite": 0,
+                      "output": 16099
+                    }
+                  }
+                }
+              },
+              "turns": 1,
+              "toolCalls": 3,
+              "toolsMs": 134,
+              "wallMs": 76024,
+              "tools": {
+                "mnemon_subagent_result": {
+                  "n": 3,
+                  "last": 1797496027004
+                }
+              }
+            }
+          },
+          "model": "hy4flash-free",
+          "provider": "xdpool",
+          "lastTurn": 1
+        }
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 28,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 28,
+        "val": {
+          "preset": null,
+          "sandbox": "read-only",
+          "approval": "never",
+          "seeded": false
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 28,
+        "val": "D:\\Users\\KFish\\Documents\\deepseek-harness\\default-workspace"
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 28,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 28,
+        "val": {
+          "settledMs": 76450,
+          "descriptorSeen": true,
+          "lastTurnCompleted": true
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 28,
+        "val": {
+          "identity": {
+            "mode": "continuable",
+            "label": "Mnemon skill review",
+            "seq": 0
+          }
+        }
+      },
+      "agentTeam": {
+        "ver": 4,
+        "seq": 28,
+        "val": {
+          "id": "mnemon-run-v1-82318e29-55fe-4804-9c46-8d7d53f8334d",
+          "members": [],
+          "tasks": [],
+          "messages": [],
+          "delivered": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "mnemonSubagentTokenUsage": {
+        "ver": 1,
+        "seq": 28,
+        "val": {
+          "descriptorSeen": true,
+          "totals": {
+            "uncachedInputTokens": 19111,
+            "outputTokens": 16099,
+            "cacheReadTokens": 32768,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 3,
+            "buckets": {
+              "uncachedInputTokens": 1945,
+              "outputTokens": 1742,
+              "cacheReadTokens": 16384,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "timeContext": {
+        "ver": 2,
+        "seq": 28,
+        "val": {
+          "lastMessageTime": 1797496027004,
+          "lastInjectionTime": null,
+          "lastTurnInjectionTime": null
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 28,
+        "val": null
+      },
+      "plan": {
+        "ver": 3,
+        "seq": 28,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 28,
+        "val": null
+      },
+      "harnessDevLegacyPrompt": {
+        "ver": 1,
+        "seq": 28,
+        "val": {
+          "source": null,
+          "web": null
+        }
+      },
+      "modelSelection": {
+        "ver": 2,
+        "seq": 28,
+        "val": {
+          "lastUsed": {
+            "provider": "xdpool",
+            "model": "hy4flash-free"
+          },
+          "pending": null
+        }
+      },
+      "sessionListMetadata": {
+        "ver": 1,
+        "seq": 28,
+        "val": {
+          "blank": false,
+          "lastPromptAt": 1797495950789
+        }
+      },
+      "imageLimits": {
+        "ver": 1,
+        "seq": 28,
+        "val": null
+      }
+    }
+  }
+}
