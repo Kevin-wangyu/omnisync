@@ -71,9 +71,9 @@
         "ver": 5,
         "seq": 810,
         "val": {
-          "surfaceTokens": 214286,
           "contextWindow": 960000,
           "pressureTokens": 95604,
+          "surfaceTokens": 214286,
           "sampledSurfaceTokens": 213825
         }
       },
@@ -1938,6 +1938,9 @@
               "answerTokens": 233
             }
           ],
+          "assistantReasoning": 49187,
+          "assistantAnswerTokens": 4421,
+          "assistantCallTokens": 16702,
           "sums": {
             "user": 156,
             "inject": 6984,
@@ -1945,27 +1948,36 @@
             "assistant": 70702,
             "tool": 125252
           },
-          "assistantReasoning": 49187,
-          "assistantAnswerTokens": 4421,
-          "assistantCallTokens": 16702,
           "systemTokens": 7617,
+          "systems": [
+            {
+              "seq": 9,
+              "time": 1797472995746,
+              "tokens": 7617,
+              "position": 9
+            }
+          ],
           "toolsTokens": 15541,
+          "model": "hy4flash-free",
+          "provider": "xdpool",
+          "lastModel": "hy4flash-free",
+          "contextWindow": 960000,
           "requests": [
             {
+              "turn": 7,
+              "step": 4,
               "time": 1797479122935,
               "seq": 801,
               "total": 223609,
-              "turn": 7,
-              "step": 4,
               "prompt": 89584,
               "activeMs": 27064
             },
             {
+              "turn": 7,
+              "step": 5,
               "time": 1797479134371,
               "seq": 807,
               "total": 228050,
-              "turn": 7,
-              "step": 5,
               "prompt": 95604,
               "activeMs": 10332
             }
@@ -1984,33 +1996,37 @@
           },
           "events": [],
           "archived": [],
-          "callNames": {},
-          "fileOps": [],
-          "commands": [],
-          "spans": [],
-          "systems": [
-            {
-              "seq": 9,
-              "time": 1797472995746,
-              "tokens": 7617,
-              "position": 9
+          "cost": {
+            "xdpool": {
+              "hy4flash-free": {
+                "peak": {
+                  "uncached": 494673,
+                  "cacheRead": 5597504,
+                  "cacheWrite": 0,
+                  "output": 113646
+                }
+              }
             }
-          ],
-          "detailRev": 536,
-          "humanInputs": 8,
-          "lastUser": "直接可以运行alist server",
-          "model": "hy4flash-free",
-          "provider": "xdpool",
-          "lastModel": "hy4flash-free",
-          "contextWindow": 960000,
+          },
+          "generatedReasoning": 49187,
+          "generatedAnswerTokens": 4421,
+          "generatedCallTokens": 16702,
           "timing": {
             "wallMs": 2041310,
             "ttftMs": 368941,
             "genMs": 642478,
+            "reasoningMs": 510191,
+            "reasoningBlocks": 73,
+            "textMs": 52438,
+            "textBlocks": 20,
+            "toolArgMs": 79849,
+            "toolArgBlocks": 152,
+            "speedTokens": 113646,
+            "speedMs": 642478,
             "calls": 98,
             "toolsMs": 1028434,
-            "toolBusyMs": 1023010,
             "toolCalls": 152,
+            "toolBusyMs": 1023010,
             "tools": {
               "glob": {
                 "calls": 6,
@@ -2076,49 +2092,27 @@
                 "calls": 1,
                 "ms": 52
               }
-            },
-            "speedMs": 642478,
-            "speedTokens": 113646,
-            "reasoningMs": 510191,
-            "reasoningBlocks": 73,
-            "toolArgMs": 79849,
-            "toolArgBlocks": 152,
-            "textMs": 52438,
-            "textBlocks": 20
+            }
           },
           "timingDays": {
             "2026-12-17": {
               "wallMs": 2041310,
               "ttftMs": 368941,
               "genMs": 642478,
-              "calls": 98,
-              "toolsMs": 1028434,
-              "toolBusyMs": 1023010,
-              "toolCalls": 152,
-              "speedMs": 642478,
-              "speedTokens": 113646,
               "reasoningMs": 510191,
               "reasoningBlocks": 73,
+              "textMs": 52438,
+              "textBlocks": 20,
               "toolArgMs": 79849,
               "toolArgBlocks": 152,
-              "textMs": 52438,
-              "textBlocks": 20
+              "speedTokens": 113646,
+              "speedMs": 642478,
+              "calls": 98,
+              "toolsMs": 1028434,
+              "toolCalls": 152,
+              "toolBusyMs": 1023010
             }
           },
-          "cost": {
-            "xdpool": {
-              "hy4flash-free": {
-                "peak": {
-                  "uncached": 494673,
-                  "cacheRead": 5597504,
-                  "cacheWrite": 0,
-                  "output": 113646
-                }
-              }
-            }
-          },
-          "generatedReasoning": 49187,
-          "generatedCallTokens": 16702,
           "tokenDays": {
             "2026-12-17": {
               "system": 443443,
@@ -2126,12 +2120,26 @@
               "user": 6248,
               "inject": 125181,
               "skill": 131512,
-              "thinking": 1066335,
               "toolCalls": 3391655,
-              "unattributed": 29,
-              "answers": 98270
+              "thinking": 1066335,
+              "answers": 98270,
+              "unattributed": 29
             }
           },
+          "humanInputs": 8,
+          "answers": 20,
+          "lastUser": "直接可以运行alist server",
+          "callNames": {},
+          "detailRev": 536,
+          "fileOps": [],
+          "commands": [],
+          "commandStats": {
+            "runs": 46,
+            "failed": 9,
+            "ms": 838467,
+            "bg": 4
+          },
+          "spans": [],
           "toolTally": {
             "list_agents": 1,
             "web_search": 1,
@@ -2231,15 +2239,7 @@
             "chatcmpl-tool-b8ee21db4cf518ae",
             "chatcmpl-tool-9b44ab0df86747b3",
             "chatcmpl-tool-94931d513b290680"
-          ],
-          "commandStats": {
-            "runs": 46,
-            "failed": 9,
-            "ms": 838467,
-            "bg": 4
-          },
-          "answers": 20,
-          "generatedAnswerTokens": 4421
+          ]
         }
       },
       "contextHeaders": {
@@ -4742,8 +4742,8 @@
         "ver": 3,
         "seq": 810,
         "val": {
-          "descriptorSeen": false,
-          "settledMs": 0
+          "settledMs": 0,
+          "descriptorSeen": false
         }
       },
       "subagent": {
