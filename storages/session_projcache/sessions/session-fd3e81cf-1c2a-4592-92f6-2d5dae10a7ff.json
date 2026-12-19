@@ -71,9 +71,9 @@
         "ver": 5,
         "seq": 263,
         "val": {
-          "surfaceTokens": 32466,
           "contextWindow": 960000,
           "pressureTokens": 51939,
+          "surfaceTokens": 32466,
           "sampledSurfaceTokens": 32236
         }
       },
@@ -701,6 +701,9 @@
               "answerTokens": 202
             }
           ],
+          "assistantReasoning": 6060,
+          "assistantAnswerTokens": 1093,
+          "assistantCallTokens": 3907,
           "sums": {
             "user": 458,
             "inject": 1030,
@@ -708,27 +711,36 @@
             "assistant": 11204,
             "tool": 9898
           },
-          "assistantReasoning": 6060,
-          "assistantAnswerTokens": 1093,
-          "assistantCallTokens": 3907,
           "systemTokens": 7617,
+          "systems": [
+            {
+              "seq": 8,
+              "time": 1797661695582,
+              "tokens": 7617,
+              "position": 8
+            }
+          ],
           "toolsTokens": 13351,
+          "model": "hy4flash-free",
+          "provider": "xdpool",
+          "lastModel": "hy4flash-free",
+          "contextWindow": 960000,
           "requests": [
             {
+              "turn": 3,
+              "step": 7,
               "time": 1797662241333,
               "seq": 254,
               "total": 45376,
-              "turn": 3,
-              "step": 7,
               "prompt": 51767,
               "activeMs": 6327
             },
             {
+              "turn": 3,
+              "step": 8,
               "time": 1797662247226,
               "seq": 261,
               "total": 45587,
-              "turn": 3,
-              "step": 8,
               "prompt": 51939,
               "activeMs": 4370
             }
@@ -747,25 +759,6 @@
           },
           "events": [],
           "archived": [],
-          "callNames": {},
-          "fileOps": [],
-          "commands": [],
-          "spans": [],
-          "systems": [
-            {
-              "seq": 8,
-              "time": 1797661695582,
-              "tokens": 7617,
-              "position": 8
-            }
-          ],
-          "detailRev": 187,
-          "humanInputs": 3,
-          "lastUser": "在conda stock环境运行",
-          "model": "hy4flash-free",
-          "provider": "xdpool",
-          "lastModel": "hy4flash-free",
-          "contextWindow": 960000,
           "cost": {
             "xdpool": {
               "hy4flash-free": {
@@ -778,14 +771,25 @@
               }
             }
           },
+          "generatedReasoning": 6060,
+          "generatedAnswerTokens": 1093,
+          "generatedCallTokens": 3907,
           "timing": {
             "wallMs": 498920,
             "ttftMs": 83865,
             "genMs": 100755,
+            "reasoningMs": 67082,
+            "reasoningBlocks": 13,
+            "textMs": 13812,
+            "textBlocks": 24,
+            "toolArgMs": 19861,
+            "toolArgBlocks": 39,
+            "speedTokens": 16555,
+            "speedMs": 100755,
             "calls": 36,
             "toolsMs": 312483,
-            "toolBusyMs": 312389,
             "toolCalls": 39,
+            "toolBusyMs": 312389,
             "tools": {
               "glob": {
                 "calls": 3,
@@ -811,39 +815,27 @@
                 "calls": 7,
                 "ms": 550
               }
-            },
-            "speedMs": 100755,
-            "speedTokens": 16555,
-            "reasoningMs": 67082,
-            "reasoningBlocks": 13,
-            "textMs": 13812,
-            "textBlocks": 24,
-            "toolArgMs": 19861,
-            "toolArgBlocks": 39
+            }
           },
           "timingDays": {
             "2026-12-19": {
               "wallMs": 498920,
               "ttftMs": 83865,
               "genMs": 100755,
-              "calls": 36,
-              "toolsMs": 312483,
-              "toolBusyMs": 312389,
-              "toolCalls": 39,
-              "speedMs": 100755,
-              "speedTokens": 16555,
               "reasoningMs": 67082,
               "reasoningBlocks": 13,
               "textMs": 13812,
               "textBlocks": 24,
               "toolArgMs": 19861,
-              "toolArgBlocks": 39
+              "toolArgBlocks": 39,
+              "speedTokens": 16555,
+              "speedMs": 100755,
+              "calls": 36,
+              "toolsMs": 312483,
+              "toolCalls": 39,
+              "toolBusyMs": 312389
             }
           },
-          "answers": 24,
-          "generatedReasoning": 6060,
-          "generatedAnswerTokens": 1093,
-          "generatedCallTokens": 3907,
           "tokenDays": {
             "2026-12-19": {
               "system": 320045,
@@ -857,6 +849,20 @@
               "unattributed": 8
             }
           },
+          "humanInputs": 3,
+          "answers": 24,
+          "lastUser": "在conda stock环境运行",
+          "callNames": {},
+          "detailRev": 187,
+          "fileOps": [],
+          "commands": [],
+          "commandStats": {
+            "runs": 22,
+            "failed": 5,
+            "ms": 205613,
+            "bg": 0
+          },
+          "spans": [],
           "toolTally": {
             "glob": 3,
             "read": 3,
@@ -914,13 +920,7 @@
             "chatcmpl-tool-a93e1bccdc741983",
             "chatcmpl-tool-8d9db0f652257c66",
             "chatcmpl-tool-9f7e9b08ef9da2fc"
-          ],
-          "commandStats": {
-            "runs": 22,
-            "failed": 5,
-            "ms": 205613,
-            "bg": 0
-          }
+          ]
         }
       },
       "contextHeaders": {
@@ -1330,8 +1330,8 @@
         "ver": 3,
         "seq": 263,
         "val": {
-          "descriptorSeen": false,
-          "settledMs": 0
+          "settledMs": 0,
+          "descriptorSeen": false
         }
       },
       "subagent": {
