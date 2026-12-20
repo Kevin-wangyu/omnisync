@@ -212,6 +212,9 @@
               "answerTokens": 10
             }
           ],
+          "assistantReasoning": 0,
+          "assistantAnswerTokens": 24,
+          "assistantCallTokens": 0,
           "sums": {
             "user": 60,
             "inject": 1987,
@@ -219,26 +222,36 @@
             "assistant": 32,
             "tool": 0
           },
-          "assistantReasoning": 0,
-          "assistantAnswerTokens": 24,
-          "assistantCallTokens": 0,
           "systemTokens": 2630,
+          "systems": [
+            {
+              "seq": 83,
+              "time": 1797760806701,
+              "tokens": 2630,
+              "position": 8
+            }
+          ],
+          "systemArchive": [],
           "toolsTokens": 14112,
+          "model": "combo:主力-兜底",
+          "provider": "xdpool-aggregate",
+          "lastModel": "combo:主力-兜底",
+          "contextWindow": 256000,
           "requests": [
             {
+              "turn": 1,
+              "step": 1,
               "time": 1797759792592,
               "seq": 20,
               "total": 19744,
-              "turn": 1,
-              "step": 1,
               "activeMs": 9638
             },
             {
+              "turn": 5,
+              "step": 1,
               "time": 1797760815440,
               "seq": 88,
               "total": 21304,
-              "turn": 5,
-              "step": 1,
               "prompt": 0,
               "activeMs": 8810
             }
@@ -257,57 +270,6 @@
           },
           "events": [],
           "archived": [],
-          "callNames": {},
-          "fileOps": [],
-          "commands": [],
-          "spans": [],
-          "systems": [
-            {
-              "seq": 83,
-              "time": 1797760806701,
-              "tokens": 2630,
-              "position": 8
-            }
-          ],
-          "detailRev": 26,
-          "humanInputs": 5,
-          "lastUser": "你好，快速回答我,你叫什么名字",
-          "model": "combo:主力-兜底",
-          "provider": "xdpool-aggregate",
-          "lastModel": "combo:主力-兜底",
-          "contextWindow": 256000,
-          "timing": {
-            "wallMs": 38798,
-            "ttftMs": 17798,
-            "genMs": 585,
-            "calls": 2,
-            "toolsMs": 0,
-            "toolBusyMs": 0,
-            "toolCalls": 0,
-            "tools": {},
-            "speedMs": 15,
-            "speedTokens": 0,
-            "textMs": 15,
-            "textBlocks": 1
-          },
-          "timingDays": {
-            "2026-12-20": {
-              "wallMs": 38798,
-              "ttftMs": 17798,
-              "genMs": 585,
-              "calls": 2,
-              "toolsMs": 0,
-              "toolBusyMs": 0,
-              "toolCalls": 0,
-              "speedMs": 15,
-              "speedTokens": 0,
-              "textMs": 15,
-              "textBlocks": 1
-            }
-          },
-          "answers": 2,
-          "generatedAnswerTokens": 24,
-          "systemArchive": [],
           "cost": {
             "xdpool-aggregate": {
               "combo:主力-兜底": {
@@ -320,7 +282,45 @@
               }
             }
           },
-          "tokenDays": {}
+          "generatedAnswerTokens": 24,
+          "timing": {
+            "wallMs": 38798,
+            "ttftMs": 17798,
+            "genMs": 585,
+            "textMs": 15,
+            "textBlocks": 1,
+            "speedTokens": 0,
+            "speedMs": 15,
+            "calls": 2,
+            "toolsMs": 0,
+            "toolCalls": 0,
+            "toolBusyMs": 0,
+            "tools": {}
+          },
+          "timingDays": {
+            "2026-12-20": {
+              "wallMs": 38798,
+              "ttftMs": 17798,
+              "genMs": 585,
+              "textMs": 15,
+              "textBlocks": 1,
+              "speedTokens": 0,
+              "speedMs": 15,
+              "calls": 2,
+              "toolsMs": 0,
+              "toolCalls": 0,
+              "toolBusyMs": 0
+            }
+          },
+          "tokenDays": {},
+          "humanInputs": 5,
+          "answers": 2,
+          "lastUser": "你好，快速回答我,你叫什么名字",
+          "callNames": {},
+          "detailRev": 26,
+          "fileOps": [],
+          "commands": [],
+          "spans": []
         }
       },
       "contextHeaders": {
@@ -1600,9 +1600,9 @@
         "ver": 5,
         "seq": 91,
         "val": {
-          "surfaceTokens": 6966,
           "contextWindow": 256000,
           "pressureTokens": 0,
+          "surfaceTokens": 6966,
           "sampledSurfaceTokens": 6952
         }
       },
@@ -1705,8 +1705,8 @@
         "ver": 3,
         "seq": 91,
         "val": {
-          "descriptorSeen": false,
-          "settledMs": 0
+          "settledMs": 0,
+          "descriptorSeen": false
         }
       },
       "subagent": {
@@ -1737,10 +1737,10 @@
         "seq": 91,
         "val": {
           "inheritedEventCount": 0,
+          "enabled": true,
           "id": "session-fb092bb5-b858-47bb-8b90-e06b97ac8b60",
           "tasks": [],
-          "nextTaskNumber": 1,
-          "enabled": true
+          "nextTaskNumber": 1
         }
       },
       "mnemonSubagentTokenUsage": {
