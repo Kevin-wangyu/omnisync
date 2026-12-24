@@ -1469,6 +1469,9 @@
               "answerTokens": 347
             }
           ],
+          "assistantReasoning": 82793,
+          "assistantAnswerTokens": 1109,
+          "assistantCallTokens": 28455,
           "sums": {
             "user": 647,
             "inject": 3232,
@@ -1476,27 +1479,37 @@
             "assistant": 112737,
             "tool": 66942
           },
-          "assistantReasoning": 82793,
-          "assistantAnswerTokens": 1109,
-          "assistantCallTokens": 28455,
           "systemTokens": 2957,
+          "systems": [
+            {
+              "seq": 7,
+              "time": 1798019945984,
+              "tokens": 2957,
+              "position": 7
+            }
+          ],
           "toolsTokens": 15788,
+          "model": "deepseek-v4-pro",
+          "provider": "workbuddy",
+          "reasoningEffort": "high",
+          "lastModel": "deepseek-v4-pro",
+          "contextWindow": 1000000,
           "requests": [
             {
+              "turn": 3,
+              "step": 6,
               "time": 1798030904624,
               "seq": 582,
               "total": 202297,
-              "turn": 3,
-              "step": 6,
               "prompt": 115842,
               "activeMs": 3587
             },
             {
+              "turn": 3,
+              "step": 7,
               "time": 1798030922056,
               "seq": 587,
               "total": 204056,
-              "turn": 3,
-              "step": 7,
               "prompt": 119620,
               "activeMs": 17350
             }
@@ -1515,26 +1528,6 @@
           },
           "events": [],
           "archived": [],
-          "callNames": {},
-          "fileOps": [],
-          "commands": [],
-          "spans": [],
-          "systems": [
-            {
-              "seq": 7,
-              "time": 1798019945984,
-              "tokens": 2957,
-              "position": 7
-            }
-          ],
-          "detailRev": 377,
-          "humanInputs": 3,
-          "lastUser": "请核对并更新 `docs/FILTER.md`：以 gaofengxian 最新基因分析结果中的「最大共性池」条件清单为准（从 `gene_analysis/r",
-          "model": "deepseek-v4-pro",
-          "provider": "workbuddy",
-          "reasoningEffort": "high",
-          "lastModel": "deepseek-v4-pro",
-          "contextWindow": 1000000,
           "cost": {
             "workbuddy": {
               "deepseek-v4-pro": {
@@ -1547,14 +1540,25 @@
               }
             }
           },
+          "generatedReasoning": 82793,
+          "generatedAnswerTokens": 1109,
+          "generatedCallTokens": 28455,
           "timing": {
             "wallMs": 4702055,
             "ttftMs": 311527,
             "genMs": 1602120,
+            "reasoningMs": 1184233,
+            "reasoningBlocks": 79,
+            "textMs": 25782,
+            "textBlocks": 3,
+            "toolArgMs": 392105,
+            "toolArgBlocks": 100,
+            "speedTokens": 154086,
+            "speedMs": 1602120,
             "calls": 95,
             "toolsMs": 2789106,
-            "toolBusyMs": 2787010,
             "toolCalls": 100,
+            "toolBusyMs": 2787010,
             "tools": {
               "read": {
                 "calls": 23,
@@ -1600,37 +1604,27 @@
                 "calls": 2,
                 "ms": 112
               }
-            },
-            "speedMs": 1602120,
-            "speedTokens": 154086,
-            "reasoningMs": 1184233,
-            "reasoningBlocks": 79,
-            "toolArgMs": 392105,
-            "toolArgBlocks": 100,
-            "textMs": 25782,
-            "textBlocks": 3
+            }
           },
           "timingDays": {
             "2026-12-23": {
               "wallMs": 4702055,
               "ttftMs": 311527,
               "genMs": 1602120,
-              "calls": 95,
-              "toolsMs": 2789106,
-              "toolBusyMs": 2787010,
-              "toolCalls": 100,
-              "speedMs": 1602120,
-              "speedTokens": 154086,
               "reasoningMs": 1184233,
               "reasoningBlocks": 79,
+              "textMs": 25782,
+              "textBlocks": 3,
               "toolArgMs": 392105,
               "toolArgBlocks": 100,
-              "textMs": 25782,
-              "textBlocks": 3
+              "speedTokens": 154086,
+              "speedMs": 1602120,
+              "calls": 95,
+              "toolsMs": 2789106,
+              "toolCalls": 100,
+              "toolBusyMs": 2787010
             }
           },
-          "generatedReasoning": 82793,
-          "generatedCallTokens": 28455,
           "tokenDays": {
             "2026-12-23": {
               "system": 224753,
@@ -1640,10 +1634,24 @@
               "skill": 189790,
               "toolCalls": 3760016,
               "thinking": 2876885,
-              "unattributed": 24,
-              "answers": 15724
+              "answers": 15724,
+              "unattributed": 24
             }
           },
+          "humanInputs": 3,
+          "answers": 3,
+          "lastUser": "请核对并更新 `docs/FILTER.md`：以 gaofengxian 最新基因分析结果中的「最大共性池」条件清单为准（从 `gene_analysis/r",
+          "callNames": {},
+          "detailRev": 377,
+          "fileOps": [],
+          "commands": [],
+          "commandStats": {
+            "runs": 22,
+            "failed": 3,
+            "ms": 3220466,
+            "bg": 4
+          },
+          "spans": [],
           "toolTally": {
             "read": 23,
             "working_directory": 2,
@@ -1689,15 +1697,7 @@
             "call_00_3plFGYm5HD41kKaLDe6t1625",
             "call_00_5jFGLxgTNtzUOZPS3Ogb7178",
             "call_00_mY1tpk71TdBCHpYk9FhE2626"
-          ],
-          "commandStats": {
-            "runs": 22,
-            "failed": 3,
-            "ms": 3220466,
-            "bg": 4
-          },
-          "answers": 3,
-          "generatedAnswerTokens": 1109
+          ]
         }
       },
       "contextHeaders": {
@@ -2409,9 +2409,9 @@
         "ver": 5,
         "seq": 589,
         "val": {
-          "surfaceTokens": 190324,
           "contextWindow": 1000000,
           "pressureTokens": 119620,
+          "surfaceTokens": 190324,
           "sampledSurfaceTokens": 189580
         }
       },
@@ -2514,8 +2514,8 @@
         "ver": 3,
         "seq": 589,
         "val": {
-          "descriptorSeen": false,
-          "settledMs": 0
+          "settledMs": 0,
+          "descriptorSeen": false
         }
       },
       "subagent": {
