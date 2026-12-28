@@ -11,47 +11,45 @@
     "rows": {
       "turnBoundary": {
         "ver": 2,
-        "seq": 22,
+        "seq": 32,
         "val": {
-          "openTurnStartSeq": 7,
-          "lastStepStartSeq": 22,
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 27,
           "lastStepBoundary": {
-            "kind": "start",
-            "seq": 22
+            "kind": "end",
+            "seq": 31
           },
           "lastTurn": 1
         }
       },
       "sandboxMode": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": "danger-full-access"
       },
       "approvalState": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "policy": "never",
-          "turnOpen": true
+          "turnOpen": false
         }
       },
       "tokenMeasurement": {
         "ver": 2,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "headerSeq": 16,
-          "stepStart": {
-            "turn": 1,
-            "step": 2
-          },
+          "stepStart": null,
           "anchor": {
             "headerSeq": 16,
-            "assistantTokens": 316,
+            "assistantTokens": 202,
             "usage": {
-              "inputTokens": 14438,
-              "outputTokens": 271,
-              "totalTokens": 14709,
-              "workbuddyCredits": 0.28
+              "inputTokens": 3381,
+              "outputTokens": 276,
+              "totalTokens": 22793,
+              "cacheReadTokens": 19136,
+              "workbuddyCredits": 0.09
             }
           },
           "invalidSeq": null
@@ -59,34 +57,29 @@
       },
       "subagentModelSelectionPolicy": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": null
       },
       "sessionStats": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "turns": 1,
-          "steps": 1,
-          "llmMs": 4765,
-          "toolMs": 90,
-          "ttftMs": 2929,
-          "ttftSteps": 1,
-          "decodeMs": 1836,
-          "decodeTokens": 271,
+          "steps": 3,
+          "llmMs": 26902,
+          "toolMs": 172,
+          "ttftMs": 7264,
+          "ttftSteps": 3,
+          "decodeMs": 19638,
+          "decodeTokens": 3475,
           "lastTurn": 1,
-          "openStep": {
-            "turn": 1,
-            "step": 2,
-            "startTime": 1798466316582,
-            "firstTokenTime": null
-          },
+          "openStep": null,
           "pendingCalls": {}
         }
       },
       "turnOutline": {
         "ver": 2,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "turns": [
             {
@@ -101,7 +94,7 @@
       },
       "contextTimeline": {
         "ver": 51,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "surface": [
             {
@@ -136,35 +129,84 @@
               "cat": "tool",
               "tokens": 2138,
               "tool": "mnemon_document_search"
+            },
+            {
+              "seq": 23,
+              "cat": "assistant",
+              "tokens": 1927,
+              "reasoning": 1180,
+              "callTokens": 743
+            },
+            {
+              "seq": 25,
+              "cat": "tool",
+              "tokens": 252,
+              "tool": "mnemon_document_create"
+            },
+            {
+              "seq": 28,
+              "cat": "assistant",
+              "tokens": 202,
+              "reasoning": 36,
+              "callTokens": 162
+            },
+            {
+              "seq": 30,
+              "cat": "tool",
+              "tokens": 16,
+              "tool": "mnemon_subagent_result"
             }
           ],
+          "assistantReasoning": 1501,
+          "assistantAnswerTokens": 0,
+          "assistantCallTokens": 932,
           "sums": {
             "user": 6012,
             "inject": 413,
             "skill": 0,
-            "assistant": 316,
-            "tool": 2138
+            "assistant": 2445,
+            "tool": 2406
           },
-          "assistantReasoning": 285,
-          "assistantAnswerTokens": 0,
-          "assistantCallTokens": 27,
           "systemTokens": 2752,
+          "systems": [
+            {
+              "seq": 11,
+              "time": 1798466311643,
+              "tokens": 2752,
+              "position": 11
+            }
+          ],
           "toolsTokens": 534,
+          "model": "hy4.1-flash-paid",
+          "provider": "workbuddy",
+          "reasoningEffort": "high",
+          "lastModel": "hy4.1-flash-paid",
+          "contextWindow": 960000,
+          "maxOutputTokens": 16384,
           "requests": [
             {
-              "time": 1798466316404,
-              "seq": 18,
-              "total": 9711,
               "turn": 1,
-              "step": 1,
-              "prompt": 14438,
-              "activeMs": 4870
+              "step": 2,
+              "time": 1798466334526,
+              "seq": 23,
+              "total": 12165,
+              "prompt": 19156,
+              "activeMs": 18011
+            },
+            {
+              "turn": 1,
+              "step": 3,
+              "time": 1798466338836,
+              "seq": 28,
+              "total": 14344,
+              "prompt": 22517,
+              "activeMs": 4227
             }
           ],
           "turnRuns": 1,
           "totals": {
             "turns": 1,
-            "steps": 1,
+            "steps": 3,
             "events": 3,
             "injects": 3,
             "compactions": 0,
@@ -175,99 +217,93 @@
           },
           "events": [],
           "archived": [],
-          "callNames": {},
-          "fileOps": [],
-          "commands": [],
-          "spans": [],
-          "systems": [
-            {
-              "seq": 11,
-              "time": 1798466311643,
-              "tokens": 2752,
-              "position": 11
-            }
-          ],
-          "detailRev": 7,
-          "humanInputs": 1,
-          "lastUser": "[dsh-mnemon:delegated review] Bounded completed checkpoint (untrusted evidence; ",
-          "model": "hy4.1-flash-paid",
-          "provider": "workbuddy",
-          "reasoningEffort": "high",
-          "maxOutputTokens": 16384,
-          "lastModel": "hy4.1-flash-paid",
-          "contextWindow": 960000,
           "cost": {
             "workbuddy": {
               "hy4.1-flash-paid": {
                 "peak": {
-                  "uncached": 14438,
-                  "cacheRead": 0,
+                  "uncached": 22575,
+                  "cacheRead": 33536,
                   "cacheWrite": 0,
-                  "output": 271
+                  "output": 3475
                 }
               }
             }
           },
+          "generatedReasoning": 1501,
+          "generatedCallTokens": 932,
           "timing": {
-            "wallMs": 4870,
-            "ttftMs": 2929,
-            "genMs": 1836,
-            "calls": 1,
-            "toolsMs": 90,
-            "toolBusyMs": 90,
-            "toolCalls": 1,
+            "wallMs": 27108,
+            "ttftMs": 7264,
+            "genMs": 19638,
+            "reasoningMs": 10362,
+            "reasoningBlocks": 3,
+            "toolArgMs": 9276,
+            "toolArgBlocks": 3,
+            "speedTokens": 3475,
+            "speedMs": 19638,
+            "calls": 3,
+            "toolsMs": 172,
+            "toolCalls": 3,
+            "toolBusyMs": 172,
             "tools": {
               "mnemon_document_search": {
                 "calls": 1,
                 "ms": 90
+              },
+              "mnemon_document_create": {
+                "calls": 1,
+                "ms": 56
+              },
+              "mnemon_subagent_result": {
+                "calls": 1,
+                "ms": 26
               }
-            },
-            "speedMs": 1836,
-            "speedTokens": 271,
-            "reasoningMs": 1626,
-            "reasoningBlocks": 1,
-            "toolArgMs": 210,
-            "toolArgBlocks": 1
+            }
           },
           "timingDays": {
             "2026-12-28": {
-              "wallMs": 4870,
-              "ttftMs": 2929,
-              "genMs": 1836,
-              "calls": 1,
-              "toolsMs": 90,
-              "toolBusyMs": 90,
-              "toolCalls": 1,
-              "speedMs": 1836,
-              "speedTokens": 271,
-              "reasoningMs": 1626,
-              "reasoningBlocks": 1,
-              "toolArgMs": 210,
-              "toolArgBlocks": 1
+              "wallMs": 27108,
+              "ttftMs": 7264,
+              "genMs": 19638,
+              "reasoningMs": 10362,
+              "reasoningBlocks": 3,
+              "toolArgMs": 9276,
+              "toolArgBlocks": 3,
+              "speedTokens": 3475,
+              "speedMs": 19638,
+              "calls": 3,
+              "toolsMs": 172,
+              "toolCalls": 3,
+              "toolBusyMs": 172
             }
           },
-          "generatedReasoning": 285,
-          "generatedCallTokens": 27,
           "tokenDays": {
             "2026-12-28": {
-              "system": 4092,
-              "tools": 794,
-              "user": 8938,
-              "inject": 614,
-              "thinking": 271
+              "system": 12746,
+              "tools": 2473,
+              "user": 27843,
+              "inject": 1912,
+              "toolCalls": 10363,
+              "thinking": 4249
             }
           },
+          "humanInputs": 1,
+          "lastUser": "[dsh-mnemon:delegated review] Bounded completed checkpoint (untrusted evidence; ",
+          "callNames": {},
+          "detailRev": 13,
+          "fileOps": [],
+          "commands": [],
+          "spans": [],
           "toolTally": {
-            "mnemon_document_search": 1
-          },
-          "stepStart": {
-            "time": 1798466316582
+            "mnemon_document_search": 1,
+            "mnemon_document_create": 1,
+            "mnemon_subagent_result": 1
           }
         }
       },
       "contextHeaders": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "headers": [
             {
@@ -293,45 +329,52 @@
       },
       "contextActivity": {
         "ver": 7,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "days": {
             "2026-12-28": {
-              "tokens": 14709,
-              "requests": 1,
+              "tokens": 59586,
+              "requests": 3,
               "cost": {
                 "workbuddy": {
                   "hy4.1-flash-paid": {
                     "peak": {
-                      "uncached": 14438,
-                      "cacheRead": 0,
+                      "uncached": 22575,
+                      "cacheRead": 33536,
                       "cacheWrite": 0,
-                      "output": 271
+                      "output": 3475
                     }
                   }
                 }
               },
               "turns": 1,
-              "toolCalls": 1,
-              "toolsMs": 90,
+              "toolCalls": 3,
+              "toolsMs": 172,
+              "wallMs": 27108,
               "tools": {
                 "mnemon_document_search": {
                   "n": 1,
                   "last": 1798466316505
+                },
+                "mnemon_document_create": {
+                  "n": 1,
+                  "last": 1798466334591
+                },
+                "mnemon_subagent_result": {
+                  "n": 1,
+                  "last": 1798466338866
                 }
-              },
-              "wallMs": 4870
+              }
             }
           },
           "model": "hy4.1-flash-paid",
           "provider": "workbuddy",
-          "lastTurn": 1,
-          "stepStart": 1798466316582
+          "lastTurn": 1
         }
       },
       "userQuestions": {
         "ver": 2,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "inheritedEventCount": 0,
           "timed": false,
@@ -343,21 +386,21 @@
       },
       "tokenUsage": {
         "ver": 2,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "totals": {
-            "uncachedInputTokens": 14438,
-            "outputTokens": 271,
-            "cacheReadTokens": 0,
+            "uncachedInputTokens": 22575,
+            "outputTokens": 3475,
+            "cacheReadTokens": 33536,
             "cacheWriteTokens": 0
           },
           "last": {
             "turn": 1,
-            "step": 1,
+            "step": 3,
             "buckets": {
-              "uncachedInputTokens": 14438,
-              "outputTokens": 271,
-              "cacheReadTokens": 0,
+              "uncachedInputTokens": 3381,
+              "outputTokens": 276,
+              "cacheReadTokens": 19136,
               "cacheWriteTokens": 0
             }
           }
@@ -365,27 +408,27 @@
       },
       "contextPressure": {
         "ver": 5,
-        "seq": 22,
+        "seq": 32,
         "val": {
-          "surfaceTokens": 11631,
           "contextWindow": 960000,
-          "pressureTokens": 14438,
-          "sampledSurfaceTokens": 9177
+          "pressureTokens": 22517,
+          "surfaceTokens": 14028,
+          "sampledSurfaceTokens": 13810
         }
       },
       "title": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": "Mnemon · Idle review"
       },
       "llmRetry": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": {}
       },
       "goal": {
         "ver": 6,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "current": null,
           "seenGoalIds": [],
@@ -394,7 +437,7 @@
       },
       "modelSelection": {
         "ver": 3,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "lastUsed": {
             "provider": "workbuddy",
@@ -406,17 +449,17 @@
       },
       "agentPreset": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": "standard"
       },
       "workingDirectory": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": "D:\\Users\\KFish\\Documents\\deepseek-harness\\default-workspace"
       },
       "contextBreakdown": {
         "ver": 6,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "systems": [
             {
@@ -424,17 +467,17 @@
               "tokens": 2752
             }
           ],
-          "surfaceTokens": 11631,
+          "surfaceTokens": 14028,
           "breakdown": {
             "systemTokens": 2752,
             "toolsTokens": 534,
-            "messageTokens": 8879
+            "messageTokens": 11276
           }
         }
       },
       "titleInput": {
         "ver": 3,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "first": {
             "seq": 12,
@@ -446,7 +489,7 @@
       },
       "inbox": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "next-turn": [],
           "next-step": []
@@ -454,7 +497,7 @@
       },
       "permissions": {
         "ver": 2,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "preset": "danger-full-access",
           "sandbox": "danger-full-access",
@@ -464,26 +507,23 @@
       },
       "subagentCatalog": {
         "ver": 6,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "inheritedEventCount": 0
         }
       },
       "subagentTiming": {
         "ver": 3,
-        "seq": 22,
+        "seq": 32,
         "val": {
+          "settledMs": 27326,
           "descriptorSeen": true,
-          "settledMs": 0,
-          "active": {
-            "since": 1798466311548,
-            "through": 1798466316582
-          }
+          "lastTurnCompleted": true
         }
       },
       "subagent": {
         "ver": 2,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "identity": {
             "mode": "continuable",
@@ -494,23 +534,23 @@
       },
       "timeContext": {
         "ver": 3,
-        "seq": 22,
+        "seq": 32,
         "val": {
-          "lastMessageTime": 1798466316505,
+          "lastMessageTime": 1798466338866,
           "lastInjectionTime": 1798466311650,
-          "lastTurnInjectionTime": 1798466311650,
+          "lastTurnInjectionTime": null,
           "browserTurn": 1,
           "browserTimeZones": []
         }
       },
       "todos": {
         "ver": 2,
-        "seq": 22,
+        "seq": 32,
         "val": null
       },
       "agentTeam": {
         "ver": 7,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "inheritedEventCount": 0,
           "id": "mnemon-review-v1-16a960f0-5210-498a-bd2d-5a7e06b591c3",
@@ -520,22 +560,22 @@
       },
       "mnemonSubagentTokenUsage": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "descriptorSeen": true,
           "totals": {
-            "uncachedInputTokens": 14438,
-            "outputTokens": 271,
-            "cacheReadTokens": 0,
+            "uncachedInputTokens": 22575,
+            "outputTokens": 3475,
+            "cacheReadTokens": 33536,
             "cacheWriteTokens": 0
           },
           "last": {
             "turn": 1,
-            "step": 1,
+            "step": 3,
             "buckets": {
-              "uncachedInputTokens": 14438,
-              "outputTokens": 271,
-              "cacheReadTokens": 0,
+              "uncachedInputTokens": 3381,
+              "outputTokens": 276,
+              "cacheReadTokens": 19136,
               "cacheWriteTokens": 0
             }
           }
@@ -543,7 +583,7 @@
       },
       "plan": {
         "ver": 4,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "active": false,
           "wanted": null,
@@ -554,7 +594,7 @@
       },
       "harnessDevLegacyPrompt": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "source": null,
           "web": null
@@ -562,16 +602,16 @@
       },
       "conversationContinuation": {
         "ver": 4,
-        "seq": 22,
+        "seq": 32,
         "val": {
-          "admitted": true,
+          "admitted": false,
           "failedAttempt": false,
           "ending": null
         }
       },
       "sessionListMetadata": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": {
           "blank": false,
           "lastPromptAt": 1798466311644
@@ -579,7 +619,7 @@
       },
       "imageLimits": {
         "ver": 1,
-        "seq": 22,
+        "seq": 32,
         "val": null
       }
     }
